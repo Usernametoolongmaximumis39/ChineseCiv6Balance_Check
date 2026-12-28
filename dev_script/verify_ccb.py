@@ -19,7 +19,6 @@ Optional environment:
 
 from __future__ import annotations
 
-import glob
 import os
 import re
 import sqlite3
@@ -49,10 +48,11 @@ EXTERNAL_DEPENDENT_DIRS = ("sql/BBG_Expanded/", "lua/BBG_Expanded/", "sql/mod_as
 # Truncated prefixes produced by Lua/SQL string concatenation; never real keys.
 LOC_IGNORE_EXACT = {"LOC_LOADING_", "LOC_META_", "LOC_BBG_LOC_"}
 
-VALID_LANGS = {"chinese.xml": "zh_Hans_CN", "english.xml": "en_US"}
-KNOWN_LANG_FILES = {
-    "english.xml", "chinese.xml", "japanese.xml", "french.xml", "german.xml",
-    "italian.xml", "korean.xml", "polish.xml", "portuguese.xml", "russian.xml", "spanish.xml",
+VALID_LANGS = {
+    "chinese.xml": "zh_Hans_CN", "english.xml": "en_US", "french.xml": "fr_FR",
+    "german.xml": "de_DE", "italian.xml": "it_IT", "japanese.xml": "ja_JP",
+    "korean.xml": "ko_KR", "polish.xml": "pl_PL", "portuguese.xml": "pt_BR",
+    "russian.xml": "ru_RU", "spanish.xml": "es_ES",
 }
 
 # Paths tried for auto-detecting the game install (Windows / Linux / macOS).
@@ -217,7 +217,10 @@ def check_modinfo(report: Report, root: ET.Element) -> tuple[list[str], set[str]
                 if cid.lower() in {c.lower() for c in criteria}:
                     hint = " (case mismatch with a defined id)"
                 report.error(f"Action {aid or action.tag} references undefined Criteria {cid!r}{hint}")
-        for path in action_files(action):
+        files = action_files(action)
+        if len(files) != len(set(files)):
+            report.error(f"Duplicate file within {section_name}/{aid}: {files}")
+        for path in files:
             referenced.add(path)
             if path not in listed_set:
                 report.error(f"Action file {path} is not listed in <Files>")
@@ -229,7 +232,10 @@ def check_modinfo(report: Report, root: ET.Element) -> tuple[list[str], set[str]
         if props is not None:
             lo = props.find("LoadOrder")
             if lo is not None and lo.text and lo.text.strip():
-                load_order = lo.text.strip()
+                try:
+                    load_order = str(int(lo.text.strip()))
+                except ValueError:
+                    report.error(f"Invalid LoadOrder for {aid}: {lo.text!r}")
         crits = tuple((c.text or "").strip() for c in action.findall("Criteria") if (c.text or "").strip())
         if load_order is not None and action.tag not in ORDER_INSENSITIVE_ACTIONS:
             load_orders[(section_name, action.tag, load_order)].append((aid or f"(no-id:{action.tag})", crits, action_files(action), action_context(action)))
@@ -261,17 +267,31 @@ def check_modinfo(report: Report, root: ET.Element) -> tuple[list[str], set[str]
             names = ", ".join(f"{name}{list(crits)}" for name, crits, _, _ in group)
             where = f"{section_name}/{tag} LoadOrder {load_order}" + (f" [{ctx}]" if ctx else "")
             if exclusive:
-                report.notice(f"Mutually exclusive {where}: {names}")
+                report.notice(f"Assuming only one Expanded version enabled at {where}: {names}")
             elif same_file:
                 (report.error if STRICT else report.warn)(f"LoadOrder collision, same file in two blocks (loads twice if both criteria match): {where}: {names}")
             else:
                 msg = f"LoadOrder collision {where}: {names} (engine uses manifest order)"
                 (report.error if STRICT else report.warn)(msg)
 
+    for dep in sorted(referenced):
+        if not dep.endswith(".dep") or not (ROOT / dep).is_file():
+            continue
+        try:
+            art = ET.parse(ROOT / dep)
+        except ET.ParseError as exc:
+            report.error(f"{dep}: {exc}")
+            continue
+        for node in art.findall(".//ArtDefDependencyPaths/Element"):
+            target = "ArtDefs/" + node.get("text", "").replace("\\", "/")
+            if target not in listed_set:
+                report.error(f"{dep} references unlisted {target}")
+            referenced.add(target)
+
     for path in listed:
-        if not (ROOT / path).exists():
+        if not (ROOT / path).is_file():
             report.error(f"<Files> entry missing on disk: {path}")
-        if path.endswith(".xml") and (ROOT / path).is_file():
+        if path.endswith((".xml", ".artdef")) and (ROOT / path).is_file():
             try:
                 ET.parse(ROOT / path)
             except ET.ParseError as exc:
@@ -288,56 +308,34 @@ def check_modinfo(report: Report, root: ET.Element) -> tuple[list[str], set[str]
 # localization
 # ----------------------------------------------------------------------------
 
-def parse_lang(path: Path, report: Report, base_tags: set[str] | None) -> dict[str, str]:
+def parse_lang(path: Path, report: Report, base_tags: set[tuple[str, str]] | None) -> dict[str, str]:
     rel = path.relative_to(ROOT).as_posix()
-    expected = VALID_LANGS.get(path.name)
+    expected = VALID_LANGS[path.name]
     try:
-        ET.parse(path)
-    except ET.ParseError as exc:
-        report.error(f"{rel} is not well-formed XML: {exc}")
+        doc = ET.parse(path)
+    except (ET.ParseError, OSError) as exc:
+        report.error(f"{rel}: {exc}")
         return {}
-    if expected is None:
-        return {}
-
-    text = path.read_bytes().decode("utf-8", errors="replace")
-    if "\r\n" in text and text.count("\n") != text.count("\r\n"):
-        report.warn(f"{rel}: mixed line endings (CRLF expected)")
-    active = strip_xml_comments(text)
-    entries: dict[str, list[tuple[int, str, str]]] = defaultdict(list)
-    langs = set(re.findall(r'Language="([^"]+)"', active))
-    for lang in sorted(langs):
-        if lang != expected:
-            report.error(f"{rel} uses unexpected Language={lang!r}; expected {expected}")
-
-    for match in re.finditer(r"<(Replace|Row)\s+([^>]+?)>(.*?)</\1>", active, flags=re.S):
-        kind, attrs, body = match.group(1), match.group(2), match.group(3)
-        tag_m = re.search(r'Tag="([^"]*)"', attrs)
-        if not tag_m:
-            report.error(f"{rel}: localization entry missing Tag")
+    entries = {}
+    for row in doc.findall(".//LocalizedText/*"):
+        if row.tag not in ("Replace", "Row"):
             continue
-        tag = tag_m.group(1)
-        line = active[: match.start()].count("\n") + 1
-        if tag != tag.strip():
-            report.error(f"{rel}:{line}: Tag has leading/trailing space: {tag!r}")
-        text_m = re.search(r"<Text>(.*?)</Text>", body, flags=re.S)
-        body_text = text_m.group(1) if text_m else ""
-        if kind == "Row" and base_tags is not None and tag in base_tags:
-            report.error(f"{rel}:{line}: <Row> on a base-game Tag {tag!r} -> INSERT fails with UNIQUE; use <Replace>")
-        entries[tag.strip()].append((line, kind, body_text))
-
-    resolved: dict[str, str] = {}
-    for tag, rows in entries.items():
-        resolved[tag] = rows[-1][2]
-        if len(rows) > 1:
-            texts = {t for _, _, t in rows}
-            lines = ", ".join(str(l) for l, _, _ in rows)
-            if any(kind == "Row" for _, kind, _ in rows[1:]):
-                report.error(f"{rel}: duplicate INSERT for {tag} at lines {lines}")
-            elif len(texts) > 1:
-                report.error(f"{rel}: duplicate Tag {tag} with differing text at lines {lines}")
+        tag = row.get("Tag", "")
+        lang = row.get("Language")
+        if lang != expected:
+            report.error(f"{rel}: {tag!r} uses Language={lang!r}, expected {expected}")
+        if not tag or tag.strip() != tag:
+            report.error(f"{rel}: empty Tag or surrounding whitespace: {tag!r}")
+            continue
+        if row.tag == "Row" and base_tags is not None and (tag, lang) in base_tags:
+            report.error(f"{rel}: <Row> conflicts with base {tag!r} in {lang}")
+        if tag in entries:
+            if row.tag == "Row":
+                report.error(f"{rel}: duplicate INSERT for {tag}")
             else:
-                report.warn(f"{rel}: duplicate Tag {tag} with identical text at lines {lines}")
-    return resolved
+                report.warn(f"{rel}: Replace overrides earlier text for {tag}")
+        entries[tag] = row.findtext("Text") or ""
+    return entries
 
 
 def detect_game_dir() -> str | None:
@@ -351,15 +349,31 @@ def detect_game_dir() -> str | None:
     return None
 
 
-def load_base_loc_tags(game_dir: str) -> set[str]:
-    tags: set[str] = set()
+def load_base_loc_tags(game_dir: str) -> set[tuple[str, str]]:
+    tags = set()
     for pattern in ("Base/Assets/Text/**/*.xml", "DLC/**/Text/**/*.xml"):
-        for f in glob.glob(os.path.join(game_dir, pattern), recursive=True):
+        for f in Path(game_dir).glob(pattern):
             try:
-                tags.update(re.findall(r'Tag="([^"]+)"', read_text(Path(f))))
-            except OSError:
-                pass
+                doc = ET.parse(f)
+            except (OSError, ET.ParseError) as exc:
+                raise ValueError(f"Cannot read game text {f}: {exc}") from exc
+            for row in doc.findall(".//LocalizedText/*"):
+                if row.tag in ("Row", "Replace") and row.get("Tag") and row.get("Language"):
+                    tags.add((row.get("Tag"), row.get("Language")))
     return tags
+
+
+LUA_TOKEN = re.compile(
+    r"""--\[(?P<comment>=*)\[.*?\](?P=comment)\]|--[^\n]*"""
+    r"""|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|\[(?P<long>=*)\[.*?\](?P=long)\]""", re.S
+)
+
+
+def strip_lua_comments(text: str) -> str:
+    def clean(match: re.Match) -> str:
+        value = match.group()
+        return " " + "\n" * value.count("\n") if value.startswith("--") else value
+    return LUA_TOKEN.sub(clean, text)
 
 
 def collect_referenced_loc(listed: list[str]) -> dict[str, set[str]]:
@@ -376,13 +390,13 @@ def collect_referenced_loc(listed: list[str]) -> dict[str, set[str]]:
             continue
         text = read_text(path)
         if rel.endswith(".lua"):
-            text = re.sub(r"--[^\n]*", "", text)
+            text = strip_lua_comments(text)
         elif rel.endswith(".sql"):
             text = strip_sql_comments(text)
         else:
             text = strip_xml_comments(text)
         for key in set(re.findall(r"\bLOC_[A-Za-z0-9_]+", text)):
-            if key.endswith("_") or key in LOC_IGNORE_EXACT or re.fullmatch(r"LOC_CCB_[A-Za-z]{1,3}", key):
+            if key.endswith("_") or key in LOC_IGNORE_EXACT:
                 continue
             refs[key].add(rel)
     return refs
@@ -459,8 +473,8 @@ def check_sql(report: Report, listed: list[str]) -> None:
 
 LUA_PATTERNS = (
     (re.compile(r"(?<!s)\bPlayerConfiguration\["), "uses PlayerConfiguration[...] instead of PlayerConfigurations[...]"),
-    (re.compile(r"GetLeaderName\(\)\s*~?=\s*[\"']LEADER_"), "compares GetLeaderName() (display name) with a LEADER_* type constant; use GetLeaderTypeName()"),
-    (re.compile(r"GetCivilizationName\(\)\s*~?=\s*[\"']CIVILIZATION_"), "compares GetCivilizationName() with a CIVILIZATION_* type constant; use GetCivilizationTypeName()"),
+    (re.compile(r"GetLeaderName\(\)\s*(?:==|~=)\s*[\"']LEADER_"), "compares GetLeaderName() (display name) with a LEADER_* type constant; use GetLeaderTypeName()"),
+    (re.compile(r"GetCivilizationName\(\)\s*(?:==|~=)\s*[\"']CIVILIZATION_"), "compares GetCivilizationName() with a CIVILIZATION_* type constant; use GetCivilizationTypeName()"),
 )
 
 
@@ -471,12 +485,12 @@ def check_lua(report: Report, listed: list[str]) -> None:
         path = ROOT / rel
         if not path.exists():
             continue
-        text = read_text(path)
+        text = strip_lua_comments(read_text(path))
         for lineno, line in enumerate(text.splitlines(), 1):
             stripped = line.lstrip()
             if stripped.startswith("--"):
                 continue
-            code = re.sub(r"--.*$", "", line)
+            code = line
             for pat, why in LUA_PATTERNS:
                 if pat.search(code):
                     report.error(f"{rel}:{lineno}: {why}: {stripped.strip()[:100]}")
@@ -490,11 +504,22 @@ def main() -> int:
     listed, _referenced = check_modinfo(report, root)
 
     game_dir = detect_game_dir()
-    base_tags = load_base_loc_tags(game_dir) if game_dir else None
-    if game_dir:
-        report.notice(f"base-game text scanned from {game_dir}: {len(base_tags)} tags")
-    cn = parse_lang(ROOT / "lang" / "chinese.xml", report, base_tags)
-    en = parse_lang(ROOT / "lang" / "english.xml", report, base_tags)
+    try:
+        base_tags = load_base_loc_tags(game_dir) if game_dir else None
+    except ValueError as exc:
+        report.error(str(exc))
+        base_tags = None
+    if game_dir and not base_tags:
+        report.error(f"No base-game language records found in {game_dir}")
+        base_tags = None
+    if base_tags:
+        report.notice(f"base-game text scanned from {game_dir}: {len(base_tags)} language/tag pairs")
+    languages = {}
+    for name in VALID_LANGS:
+        if "lang/" + name not in _referenced:
+            report.error(f"lang/{name} has no action")
+        languages[name] = parse_lang(ROOT / "lang" / name, report, base_tags)
+    cn, en = languages["chinese.xml"], languages["english.xml"]
 
     # MABC ships its own LocalizedText files in both FrontEnd and InGame.
     for rel in sorted(_referenced):
@@ -516,7 +541,7 @@ def main() -> int:
             report.error(f"{key} missing in MABC {'English' if key in cn else 'Chinese'}")
 
     refs = collect_referenced_loc(listed)
-    check_loc_keys(report, refs, cn, en, base_tags)
+    check_loc_keys(report, refs, cn, en, {key for key, _ in base_tags} if base_tags else None)
     check_placeholders(report, cn, en)
 
     check_sql(report, listed)
