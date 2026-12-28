@@ -134,7 +134,7 @@ def check_modinfo(report: Report, root: ET.Element) -> tuple[set[str], set[str]]
 
     referenced: set[str] = set()
     action_ids: dict[str, list[str]] = defaultdict(list)
-    load_orders: dict[tuple[str, str, str], list[tuple[str, tuple[str, ...]]]] = defaultdict(list)
+    load_orders: dict[tuple[str, str, str, str], list[tuple[str, tuple[str, ...]]]] = defaultdict(list)
 
     for section_name, action in iter_actions(root):
         aid = action.get("id")
@@ -159,15 +159,21 @@ def check_modinfo(report: Report, root: ET.Element) -> tuple[set[str], set[str]]
 
         props = action.find("Properties")
         load_order = None
+        lua_context = ""
         if props is not None:
             lo = props.find("LoadOrder")
             if lo is not None and lo.text and lo.text.strip():
                 load_order = lo.text.strip()
+            ctx = props.find("LuaContext")
+            if ctx is not None and ctx.text and ctx.text.strip():
+                lua_context = ctx.text.strip()
         crits = tuple(
             (c.text or "").strip() for c in action.findall("Criteria") if (c.text or "").strip()
         )
         if load_order is not None:
-            load_orders[(section_name, action.tag, load_order)].append(
+            # ReplaceUIScript LoadOrder only matters within the same LuaContext.
+            scope = lua_context if action.tag == "ReplaceUIScript" else ""
+            load_orders[(section_name, action.tag, load_order, scope)].append(
                 (aid or "(no-id)", crits)
             )
 
@@ -175,7 +181,7 @@ def check_modinfo(report: Report, root: ET.Element) -> tuple[set[str], set[str]]
         if len(tags) > 1:
             report.error(f"Duplicate action id {key} ({', '.join(tags)})")
 
-    for (section_name, tag, load_order), blocks in load_orders.items():
+    for (section_name, tag, load_order, scope), blocks in load_orders.items():
         if len(blocks) < 2:
             continue
         # Ignore collisions whose criteria sets are pairwise exclusive.
@@ -189,14 +195,19 @@ def check_modinfo(report: Report, root: ET.Element) -> tuple[set[str], set[str]]
                             pair_exclusive = True
                 if not pair_exclusive:
                     exclusive = False
+        scope_note = f" context={scope}" if scope else ""
+        label = (
+            f"{section_name}/{tag} LoadOrder {load_order}{scope_note}: "
+            + ", ".join(name for name, _ in blocks)
+        )
         if exclusive:
-            report.warn(
-                f"Mutually exclusive {section_name}/{tag} LoadOrder {load_order}: "
-                + ", ".join(name for name, _ in blocks)
-            )
+            report.warn(f"Mutually exclusive {label}")
+        elif tag == "ImportFiles":
+            # ImportFiles only registers VFS paths; shared LoadOrder is not a data race.
+            report.warn(f"Shared ImportFiles {label}")
         else:
             report.error(
-                f"LoadOrder collision {section_name}/{tag} {load_order}: "
+                f"LoadOrder collision {section_name}/{tag} LoadOrder {load_order}{scope_note}: "
                 + ", ".join(f"{name}{list(crits)}" for name, crits in blocks)
             )
 
