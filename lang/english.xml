@@ -579,14 +579,14 @@
 		<!-- == GAUL == -->
 		<!-- = civilization ability = -->
 		<Replace Tag="LOC_TRAIT_CIVILIZATION_GAUL_DESCRIPTION" Language="en_US">
-			<Text>Mines provide a minor adjacency bonus for all [ICON_DISTRICT] districts and receive +1 [ICON_CULTURE] Culture with Bronze Working. Specialty [ICON_DISTRICT] districts do not receive a minor adjacency for being adjacent to another district and these districts cannot be built adjacent to the City Center.[NEWLINE][ICON_BULLET]Bias: T3 Iron, T4 Quarry Resources, T5 Minable Resources.</Text>
+			<Text>Quarries provide a standard adjacency for all [ICON_DISTRICT] districts (doubled for the Oppidum), mines provide a minor adjacency bonus for all [ICON_DISTRICT] districts. Specialty [ICON_DISTRICT] districts do not receive a minor adjacency for being adjacent to another district and these districts cannot be built adjacent to the City Center.[NEWLINE][ICON_BULLET]Bias: T3 Iron, T4 Quarry Resources, T5 Minable Resources.</Text>
 		</Replace>
 		<!-- = leader ability = -->
 		<Replace Tag="LOC_TRAIT_LEADER_AMBIORIX_DESCRIPTION" Language="en_US">
-			<Text>Receives [ICON_CULTURE] Culture equal to 20% of the [ICON_PRODUCTION] Production cost after training a non-civilian unit. Melee and anti-cavalry units receive +1 [ICON_STRENGTH] Combat Strength for each adjacent military unit.</Text>
+			<Text>Mines trigger a Culture Bomb on adjacent unowned tiles. Melee and anti-cavalry units receive +1 [ICON_STRENGTH] Combat Strength for each adjacent unit.[NEWLINE][NEWLINE]After unlocking Bronze Working, training a military unit grants [ICON_CULTURE] Culture equal to 25% of that unit's cost.</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_AMBIORIX_NEIGHBOR_COMBAT_BONUS_DESCRIPTION" Language="en_US">
-			<Text>Receive +1 [ICON_STRENGTH] Combat Strength on attack for each adjacent unit (King of the Eburones)</Text>
+			<Text>Receive +1 [ICON_STRENGTH] Combat Strength for each adjacent unit (King of the Eburones)</Text>
 		</Replace>
 		<!-- = unique district = -->
 		<Replace Tag="LOC_DISTRICT_OPPIDUM_DESCRIPTION" Language="en_US">
@@ -928,7 +928,7 @@
 		</Replace> -->
 		<!-- = leader ability (Alexander) = -->
 		<Replace Tag="LOC_TRAIT_LEADER_TO_WORLDS_END_DESCRIPTION" Language="en_US">
-			<Text>Combat victories provide [ICON_SCIENCE] Science equal to 20% of the [ICON_STRENGTH] Combat Strength of the defeated unit (on Online speed). Cities do not incur war weariness. All military units heal completely when this player captures a city with a world wonder.</Text>
+			<Text>Combat victories provide [ICON_SCIENCE] Science equal to 20% of the [ICON_STRENGTH] Combat Strength of the defeated unit (on Online speed). Cities do not incur war weariness. All military units heal completely when this player captures a city with a world wonder. Gain the Hetairoi unique unit when they research the Horseback Riding technology.</Text>
 		</Replace>
 		<!-- = unique unit = -->
 		<Replace Tag="LOC_UNIT_MACEDONIAN_HYPASPIST_DESCRIPTION" Language="en_US">
@@ -942,7 +942,7 @@
 		</Replace>
 		<!-- = unique unit = -->
 		<Replace Tag="LOC_UNIT_MACEDONIAN_HETAIROI_DESCRIPTION" Language="en_US">
-			<Text>Macedonian unique heavy cavalry unit. Additional +5 [ICON_STRENGTH] Combat Strength when adjacent to a [ICON_GREATGENERAL] Great General from any era. +5 [ICON_GREATGENERAL] Great General points when killing an enemy unit. Starts with [ICON_PROMOTION] free Promotion.</Text>
+			<Text>Macedonian unique classical era heavy cavalry unit unlocked at Horseback Riding when Alexander is their leader. Additional +5 [ICON_STRENGTH] Combat Strength when adjacent to a [ICON_GREATGENERAL] Great General from any era. +5 [ICON_GREATGENERAL] Great General points when killing an enemy unit. Starts with [ICON_PROMOTION] free Promotion.</Text>
 		</Replace>
 		<!-- = unique building = -->
 		<Replace Tag="LOC_BUILDING_BASILIKOI_PAIDES_DESCRIPTION" Language="en_US">
@@ -984,7 +984,7 @@
 		</Replace>
 		<!-- = unique district = -->
 		<Replace Tag="LOC_DISTRICT_SUGUBA_DESCRIPTION" Language="en_US">
-			<Text>A district unique to Mali that replaces the Commercial Hub. Units, Buildings, and Districts are 20% cheaper to purchase with [ICON_GOLD] Gold and [ICON_FAITH] Faith in this City.[NEWLINE][NEWLINE]Standard adjacency from Holy Sites. +1 [ICON_GOLD] Gold bonus from a tile containing a City Center, River Edge, or an Oasis. +1 [ICON_GOLD] Gold bonus for every two adjacent district tiles.</Text>
+			<Text>A district unique to Mali that replaces the Commercial Hub. Units, Buildings, and Districts are 10% cheaper to purchase with [ICON_GOLD] Gold and [ICON_FAITH] Faith in this City.[NEWLINE][NEWLINE]+1 [ICON_GOLD] Gold from each adjacent City Center, Holy Site, River, Oasis, or Government Plaza. +1 [ICON_GOLD] Gold for every two adjacent district tiles.</Text>
 		</Replace>
 		<Replace Tag="LOC_SUGUBA_OASIS_GOLD" Language="en_US">
 			<Text>Oasis adjacency: +{1_num} [ICON_GOLD] Gold.</Text>
@@ -1039,7 +1039,7 @@
 		<!-- == MAYA == -->
 		<!-- = civilization ability = -->
 		<Replace Tag="LOC_TRAIT_CIVILIZATION_MAYAB_DESCRIPTION" Language="en_US">
-			<Text>Settling adjacent to Fresh Water and Coast does not provide extra [ICON_HOUSING] Housing. The Palace receives +1 [ICON_HOUSING] Housing. +1 [ICON_AMENITIES] Amenity for every Luxury adjacent to the City Center. +3 [ICON_STRENGTH] Combat Strength for units within 6 tiles of your [ICON_CAPITAL] capital.[NEWLINE][NEWLINE]Farms provides an additional +1 [ICON_HOUSING] Housing, +1 [ICON_PRODUCTION] Production for every adjacent Observatory, and +1 [ICON_GOLD] Gold.[NEWLINE][NEWLINE]Plantations provide +1 [ICON_SCIENCE] Science for each adjacent Observatory and an additional +1 [ICON_SCIENCE] Science with Education.[NEWLINE][NEWLINE][ICON_BULLET]Bias: T3 Plantation Luxuries, T4 Bananas. Special "Hydrophobic".</Text>
+			<Text>Settling adjacent to Fresh Water and Coast does not provide extra [ICON_HOUSING] Housing. The Palace receives +1 [ICON_HOUSING] Housing. +1 [ICON_AMENITIES] Amenity for every Luxury adjacent to the City Center.[NEWLINE][NEWLINE]Farms provides an additional +1 [ICON_HOUSING] Housing, +1 [ICON_PRODUCTION] Production for every adjacent Observatory, and +1 [ICON_GOLD] Gold.[NEWLINE][NEWLINE]Plantations provide +1 [ICON_SCIENCE] Science for each adjacent Observatory and an additional +1 [ICON_SCIENCE] Science with Education.[NEWLINE][NEWLINE][ICON_BULLET]Bias: T3 Plantation Luxuries, T4 Bananas. Special "Hydrophobic".</Text>
 		</Replace>
 		<!-- = leader ability = -->
 		<!-- <Replace Tag="LOC_TRAIT_LEADER_MUTAL_DESCRIPTION" Language="en_US">
@@ -1448,7 +1448,7 @@
 		</Replace>
 		<!-- = unique district = -->
 		<Replace Tag="LOC_DISTRICT_IKANDA_DESCRIPTION" Language="en_US">
-			<Text>A district unique to Zulu which replaces the [ICON_DISTRICT_ENCAMPMENT] Encampment. Provides +1 [ICON_HOUSING] Housing. Buildings in the Ikanda receive +2 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture.[NEWLINE]Once required Civics are unlocked, allows [ICON_CORPS] Corps or [ICON_ARMY] Armies to be trained directly and their costs reduced by 25%.</Text>
+			<Text>A district unique to Zulu which replaces the [ICON_DISTRICT_ENCAMPMENT] Encampment. Provides +1 [ICON_HOUSING] Housing. Buildings in the Ikanda receive +2 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture.[NEWLINE]Once required Civics are unlocked, allows [ICON_CORPS] Corps or [ICON_ARMY] Armies to be trained directly and their costs reduced by 15%.</Text>
 		</Replace>
 		
 		
@@ -1484,7 +1484,7 @@
 			<Text>Hard-hitting, Ancient era heavy cavalry unit. Gains 1 bonus [ICON_MOVEMENT] Movement if it begins a turn on a flat tile with no Woods, Rainforest, or Hills.</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_HEAVY_CHARIOT_DESCRIPTION" Language="en_US">
-			<Text>+1 [ICON_MOVEMENT] Movement if starting in Desert, Plains, Grassland, or Tundra.</Text>
+			<Text>+1 [ICON_MOVEMENT] Movement if starting in open terrain.</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_HEAVY_CHARIOT_MODIFIER_DESCRIPTION" Language="en_US">
 			<Text>+1 [ICON_MOVEMENT] Movement when starting in open terrain.</Text>
@@ -1665,7 +1665,7 @@
 			<Text>+7 [ICON_RANGED] Ranged Strength when attacking.</Text>
 		</Replace>
 		<Replace Tag="LOC_PROMOTION_GARRISON_DESCRIPTION" Language="en_US">
-			<Text>+10 [ICON_STRENGTH] Combat Strength when occupying any district or Fort.</Text>
+			<Text>+7 [ICON_STRENGTH] Combat Strength when occupying any district or Fort.</Text>
 		</Replace>
 		<!-- == Heavy Cavalry Units == -->
 		<Row Tag="LOC_PROMOTION_TOP_COVER_NAME" Language="en_US">
@@ -1819,7 +1819,7 @@
 			<Text>+1 [ICON_PRODUCTION] Production for Floodplain and Volcanic Soil tiles in the city. The city's improvements, buildings, and districts cannot be damaged by Environmental Effects.</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_PARKS_RECREATION_DESCRIPTION" Language="en_US">
-			<Text>Can construct the City Park improvement on flat land in the city unlocked at Games and Recreation. Provides +3 [ICON_SCIENCE] Science, +2 [ICON_CULTURE] Culture, +2 [ICON_HOUSING] Housing, +1 [ICON_AMENITIES] Amenity, and +2 Appeal to adjacent tiles. Limit one per city.</Text>
+			<Text>Can construct the City Park improvement on flat land in the city unlocked at Games and Recreation. Provides +3 [ICON_SCIENCE] Science, +3 [ICON_CULTURE] Culture, +2 [ICON_HOUSING] Housing, +1 [ICON_AMENITIES] Amenity, and +2 Appeal to adjacent tiles. Limit one per city.</Text>
 		</Replace>
 		<Row Tag="LOC_GOVERNOR_PROMOTION_AGRICULTURE_NAME" Language="en_US">
 			<Text>Agriculture</Text>
@@ -1837,7 +1837,7 @@
 			<Text>+1 [ICON_HOUSING] Housing, +1 [ICON_AMENITIES] Amenity for every [ICON_DISTRICT] district and wonder in the city.</Text>
 		</Replace>
 		<Replace Tag="LOC_IMPROVEMENT_CITY_PARK_DESCRIPTION" Language="en_US">
-			<Text>A [ICON_GOVERNOR] Governor unique improvement that can be built in a city with a Surveyor Governor with the Parks and Recreation promotion. +3 [ICON_SCIENCE] Science, +2 [ICON_CULTURE] Culture, +2 [ICON_HOUSING] Housing, +1 [ICON_AMENITIES] Amenity, and +2 Appeal to adjacent tiles. Limit one per city.</Text>
+			<Text>A [ICON_GOVERNOR] Governor unique improvement that can be built in a city with a Surveyor Governor with the Parks and Recreation promotion. +3 [ICON_SCIENCE] Science, +3 [ICON_CULTURE] Culture, +2 [ICON_HOUSING] Housing, +1 [ICON_AMENITIES] Amenity, and +2 Appeal to adjacent tiles. Limit one per city.</Text>
 		</Replace>
 
 		<!-- == Magnus == -->
@@ -1845,16 +1845,16 @@
 			<Text>+40% yields from plot harvests and feature removals in this city. Establishes in 4 turns.</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_RESOURCE_MANAGER_EXPEDITION_DESCRIPTION" Language="en_US">
-			<Text>+20% [ICON_FOOD] Growth in the city. Your [ICON_TRADEROUTE] Trade Routes ending here provide +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production to their starting city.</Text>
+			<Text>Your [ICON_TRADEROUTE] domestic Trade Routes ending here provide +1 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production to their starting city. Settlers trained in this city gain +1 [ICON_MOVEMENT] Movement.</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_RESOURCE_MANAGER_SURPLUS_LOGISTICS_DESCRIPTION" Language="en_US">
-			<Text>+20% [ICON_PRODUCTION] Production toward units, buildings, and districts.</Text>
+			<Text>+20% [ICON_PRODUCTION] Production toward units, buildings, and districts. The city receives +4 [ICON_POWER] Power.</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_RESOURCE_MANAGER_INDUSTRIALIST_DESCRIPTION" Language="en_US">
-			<Text>Settlers trained in the city do not consume Population. +25% Production toward IZ buildings in the city.</Text>
+			<Text>+20% [ICON_FOOD] Growth in the city. Settlers trained in the city do not consume Population.</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_RESOURCE_MANAGER_BLACK_MARKETEER_DESCRIPTION" Language="en_US">
-			<Text>+2 [ICON_PRODUCTION] Production for Workshop, +4 [ICON_PRODUCTION] Production for Factory, and +7 [ICON_PRODUCTION] Production and +4 [ICON_POWER] Power provided by the city's Coal, Oil, or Nuclear Power Plant.</Text>
+			<Text>The Industrial Zone in this city receives an extra standard [ICON_PRODUCTION] Production adjacency bonus from districts.</Text>
 		</Replace>
 		<Replace Tag="LOC_GOVERNOR_PROMOTION_RESOURCE_MANAGER_VERTICAL_INTEGRATION_DESCRIPTION" Language="en_US">
 			<Text>This city receives [ICON_PRODUCTION] Production from all nearby Industrial Zone buildings with regional bonuses, not just the first.</Text>
@@ -1956,9 +1956,12 @@
 		<Replace Tag="LOC_BELIEF_CITY_PATRON_GODDESS_DESCRIPTION" Language="en_US">
 			<Text>+40% [ICON_PRODUCTION] Production toward all [ICON_DISTRICT] districts in cities without a specialty [ICON_DISTRICT] district.</Text>
 		</Replace>		
-		<!-- == Dance of the Aurora == -->
+		<!-- == Rain God (replaces Dance of the Aurora) == -->
+		<Replace Tag="LOC_BELIEF_DANCE_OF_THE_AURORA_NAME" Language="en_US">
+			<Text>Rain God</Text>
+		</Replace>
 		<Replace Tag="LOC_BELIEF_DANCE_OF_THE_AURORA_DESCRIPTION" Language="en_US">
-			<Text>Holy Site districts get +1 [ICON_FAITH] Faith from adjacent flat Tundra tiles.</Text>
+			<Text>[ICON_CAPITAL] Capital +1 [ICON_HOUSING] Housing. Cities not adjacent to a River, Lake, or Coast receive +3 [ICON_HOUSING] Housing.</Text>
 		</Replace>
 		<Replace Tag="LOC_DISTRICT_TUNDRA_FAITH" Language="en_US">
 			<Text>+{1_num} [ICON_FAITH] Faith from the adjacent flat Tundra {1_Num : plural 1?tile; other?tiles;}.</Text>
@@ -1998,7 +2001,7 @@
 		</Replace>
 		<!-- == Fire Goddess == -->
 		<Replace Tag="LOC_BELIEF_GODDESS_OF_FIRE_DESCRIPTION" Language="en_US">
-			<Text>+3 [ICON_FAITH] Faith from Geothermal Fissures and Volcanic Soil.</Text>
+			<Text>Volcanic Soil provides +1 [ICON_FAITH] Faith. Tiles adjacent to a Volcano provide +2 [ICON_FAITH] Faith. Geothermal Fissures provide +3 [ICON_FAITH] Faith.</Text>
 		</Replace>
 		<!-- == Goddess of the Hunt == -->
 		<Replace Tag="LOC_BELIEF_GODDESS_OF_THE_HUNT_DESCRIPTION" Language="en_US">
@@ -2009,7 +2012,7 @@
 		</Replace>
 		<!-- == Initiation Rites == -->
 		<Replace Tag="LOC_BELIEF_INITIATION_RITES_EXPANSION2_DESCRIPTION" Language="en_US">
-			<Text>When chosen receive a Warrior in your [ICON_CAPITAL] Capital. Receive 30% of a non-civilian unit's production value in [ICON_FAITH] Faith when produced.</Text>
+			<Text>When chosen receive a Warrior in your [ICON_CAPITAL] Capital. Receive 25% of a non-civilian unit's production value in [ICON_FAITH] Faith when produced.</Text>
 		</Replace>
 		<!-- == Lady of the Reeds and Marshes == -->
 		<Replace Tag="LOC_BELIEF_LADY_OF_THE_REEDS_AND_MARSHES_EXPANSION2_DESCRIPTION" Language="en_US">
@@ -2074,7 +2077,7 @@
 			<Text>Allows spending [ICON_FAITH] Faith to train Warrior Monks, land combat units with a unique promotion tree. May be purchased in a city with a Shrine in its Holy Site. Culture Bomb adjacent tiles when completing a Holy Site.</Text>
 		</Replace>
 		<Replace Tag="LOC_BELIEF_WORK_ETHIC_DESCRIPTION" Language="en_US">
-			<Text>Shrines and Temples provide [ICON_PRODUCTION] Production equal to their intrinsic [ICON_FAITH] Faith output.</Text>
+			<Text>Shrines provide +2 [ICON_PRODUCTION] Production. Temples provide +4 [ICON_PRODUCTION] Production.</Text>
 		</Replace>
 		<Replace Tag="LOC_BELIEF_RELIGIOUS_COMMUNITY_DESCRIPTION" Language="en_US">
 			<Text>Holy Site Districts, Shrines, and Temples each provide +1 [ICON_HOUSING] Housing.</Text>
@@ -2084,7 +2087,7 @@
 		</Replace> == -->
 		<!-- == BBG 6.4 Religious Communities == -->
 		<Replace Tag="LOC_BELIEF_RELIGIOUS_COMMUNITY_EXPANSION2_DESCRIPTION" Language="en_US">
-			<Text>Shrines provide +6 [ICON_GOLD] Gold. Temples provide +12 [ICON_GOLD] Gold.</Text>
+			<Text>Shrines provide +5 [ICON_GOLD] Gold. Temples provide +10 [ICON_GOLD] Gold.</Text>
 		</Replace>
 		<!-- == Founder Beliefs == -->
 		<Replace Tag="LOC_BELIEF_PILGRIMAGE_EXPANSION2_DESCRIPTION" Language="en_US">
@@ -2242,10 +2245,10 @@
 			<Text>+25% combat experience for all cavalry and siege class units trained in this city. May not be built in an Encampment district that already has a Barracks.[NEWLINE][NEWLINE]+2 [ICON_RESOURCE_HORSES] Horses per turn once discovered.</Text>
 		</Replace>
 		<Replace Tag="LOC_BUILDING_ARMORY_DESCRIPTION" Language="en_US">
-			<Text>+25% combat experience for all land units trained in this city. +1 [ICON_RESOURCE_NITER] Niter per turn once discovered.</Text>
+			<Text>+25% combat experience for all land units trained in this city. +2 [ICON_RESOURCE_NITER] Niter per turn once discovered.</Text>
 		</Replace>
 		<Replace Tag="LOC_BUILDING_ARMORY_EXPANSION2_DESCRIPTION" Language="en_US">
-			<Text>+25% combat experience for all land units trained in this city.[NEWLINE]Strategic Resource Stockpiles increased +10 (on Standard speed). +1 [ICON_RESOURCE_NITER] Niter per turn once discovered.</Text>
+			<Text>+25% combat experience for all land units trained in this city.[NEWLINE]Strategic Resource Stockpiles increased +10 (on Standard speed). +2 [ICON_RESOURCE_NITER] Niter per turn once discovered.</Text>
 		</Replace>
 		<Replace Tag="LOC_BUILDING_MILITARY_ACADEMY_EXPANSION2_DESCRIPTION" Language="en_US">
 			<Text>+25% combat experience for all land units trained in this city.[NEWLINE]Strategic Resource Stockpiles increased +10 (on Standard speed). +2 [ICON_RESOURCE_OIL] Oil per turn once discovered.[NEWLINE]Once required Civics are unlocked, allows [ICON_CORPS] Corps or [ICON_ARMY] Armies to be trained directly and their costs reduced by 25%.</Text>
@@ -2358,13 +2361,13 @@
 			<Text>+1 [ICON_AMENITIES] Amenity from entertainment for each Lake tile within one tile of Huey Teocalli. +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture for each Lake tile in your empire.[NEWLINE][NEWLINE]Must be built on a Lake tile adjacent to land.</Text>
 		</Replace>
 		<Replace Tag="LOC_BUILDING_JEBEL_BARKAL_EXPANSION2_DESCRIPTION" Language="en_US">
-			<Text>Awards 6 [ICON_RESOURCE_IRON] Iron per turn. Improved strategic resources within 4 tiles of this wonder provides +1 [ICON_AMENITIES] Amenity.[NEWLINE][NEWLINE]Must be built on Desert Hills.</Text>
+			<Text>Awards 6 [ICON_RESOURCE_IRON] Iron per turn. Improved strategic resources within 4 tiles of this wonder provide +1 [ICON_AMENITIES] Amenity.[NEWLINE][NEWLINE]Must be built on Hills adjacent to an improved [ICON_RESOURCE_IRON] Iron resource.</Text>
 		</Replace>
 		<Replace Tag="LOC_BUILDING_KOTOKU_IN_DESCRIPTION" Language="en_US">
 			<Text>+25% [ICON_FAITH] Faith in this city. Grants 4 Warrior Monks. Allows purchasing of Warrior Monks in this city regardless of city's Religion.[NEWLINE][NEWLINE]Must be built adjacent to a Holy Site district with a Temple.</Text>
 		</Replace>
 		<Replace Tag="LOC_BUILDING_MEENAKSHI_TEMPLE_DESCRIPTION" Language="en_US">
-			<Text>Grants 2 Apostles. +2 [ICON_FAITH] Faith to all Forest and Rainforest tiles in your empire.[NEWLINE][NEWLINE]Must be built adjacent to a Holy Site and you must have founded a Religion.</Text>
+			<Text>Grants 2 Apostles. +1 [ICON_FAITH] Faith to all Forest and Rainforest tiles in your empire.[NEWLINE][NEWLINE]Must be built adjacent to a Holy Site and you must have founded a Religion.</Text>
 		</Replace>
 		<Replace Tag="LOC_BUILDING_MONT_ST_MICHEL_DESCRIPTION" Language="en_US">
 			<Text>+1 [ICON_CULTURE] Culture and +1 [ICON_FOOD] Food to all Floodplains tiles in your empire. All Apostles you create gain the Martyr ability in addition to a second ability you chose normally.[NEWLINE][NEWLINE]Must be built on Floodplains or Marsh.</Text>
@@ -2904,7 +2907,7 @@
 			<Text>To Arms! Golden Age:[NEWLINE]+15% [ICON_PRODUCTION] Production towards military units. All military units gain +10 [ICON_STRENGTH] Combat Strength against cities.</Text>
 		</Replace>
 		<!-- == OLD VERSION	<Replace Tag="LOC_MOMENT_CATEGORY_MILITARY_BONUS_GOLDEN_AGE" Language="en_US">
-			<Text>To Arms! Golden Age:[NEWLINE]Unlock a special Casus Belli which gives 75% less warmonger penalties than Formal War and can be used immediately after Denouncing the target. +15% [ICON_PRODUCTION] Production towards military units. All military units gain +10 [ICON_STRENGTH] Combat Strength against cities.</Text>
+			<Text>To Arms! Golden Age:[NEWLINE]+15% [ICON_PRODUCTION] Production towards military units. All military units gain +7 [ICON_STRENGTH] Combat Strength against district defenses. After a combat victory, gain [ICON_GOLD] Gold equal to 100% of the defeated unit's [ICON_STRENGTH] Combat Strength (50% on Online speed). If unlocked, receive +2 [ICON_RESOURCE_NITER] Niter, [ICON_RESOURCE_OIL] Oil, and [ICON_RESOURCE_COAL] Coal per turn.</Text>
 		</Replace> == -->
 		<Replace Tag="LOC_MOMENT_CATEGORY_MILITARY_BONUS_NORMAL_AGE" Language="en_US">
 			<Text>To Arms! Dedication Bonus:[NEWLINE]Gain +1 Era Score each time you kill a non-Barbarian Corps in combat and +2 Era Score each time you kill a non-Barbarian Army in combat.</Text>
@@ -2913,13 +2916,13 @@
 			<Text>To Arms! Dedication Bonus:[NEWLINE]Gain +1 Era Score each time you kill a non-Barbarian Corps in combat and +2 Era Score each time you kill a non-Barbarian Army in combat.</Text>
 		</Replace>
 		<Replace Tag="LOC_PEDIA_CONCEPTS_PAGE_DEDICATIONS_CHAPTER_CONTENT_PARA_9" Language="en_US">
-			<Text>To Arms!: Gain +1 Era Score each time you kill a non-barbarian [ICON_CORPS] Corps in combat and +2 Era Score each time you kill a non-barbarian [ICON_ARMY] Army in combat. If chosen at the start of a Golden Age, +15% [ICON_PRODUCTION] Production towards military units and military units gain +10 [ICON_STRENGTH] Combat Strength against cities. Renaissance and Industrial Eras.</Text>
+			<Text>To Arms!: Gain +1 Era Score each time you kill a non-barbarian [ICON_CORPS] Corps in combat and +2 Era Score each time you kill a non-barbarian [ICON_ARMY] Army in combat. If chosen at the start of a Golden Age, +15% [ICON_PRODUCTION] Production towards military units and military units gain +7 [ICON_STRENGTH] Combat Strength against district defenses. After a combat victory, gain [ICON_GOLD] Gold equal to 100% of the defeated unit's Combat Strength (50% on Online speed). If unlocked, receive +2 Niter, Oil, and Coal per turn. Renaissance and Industrial Eras.</Text>
 		</Replace>
 		<Row Tag="LOC_MILITARY_GA_BUFF_DESCRIPTION" Language="en_US">
-			<Text>+10 [ICON_STRENGTH] Combat Strength against defensible districts (To Arms! Golden Age dedication).</Text>
+			<Text>+7 [ICON_STRENGTH] Combat Strength against defensible districts (To Arms! Golden Age dedication).</Text>
 		</Row>
 		<Row Tag="LOC_ABILITY_MILITARY_GA_BUFF_DESCRIPTION" Language="en_US">
-			<Text>+10 [ICON_STRENGTH] Combat Strength against defensible districts (To Arms! Golden Age dedication).</Text>
+			<Text>+7 [ICON_STRENGTH] Combat Strength against defensible districts (To Arms! Golden Age dedication).</Text>
 		</Row>
 
 		<!-- == Bodyguard of Lies == -->
@@ -4129,7 +4132,7 @@
 		</Replace>
 		<!-- = leader ability = -->
 		<Replace Tag="LOC_TRAIT_LEADER_AMBIORIX_DESCRIPTION" Language="en_US">
-			<Text>Melee and anti-cavalry units receive +1 [ICON_STRENGTH] Combat Strength for each adjacent unit.</Text>
+			<Text>Mines trigger a Culture Bomb on adjacent unowned tiles. Melee and anti-cavalry units receive +1 [ICON_STRENGTH] Combat Strength for each adjacent unit.[NEWLINE][NEWLINE]After unlocking Bronze Working, training a military unit grants [ICON_CULTURE] Culture equal to 25% of that unit's cost.</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_AMBIORIX_NEIGHBOR_COMBAT_BONUS_DESCRIPTION" Language="en_US">
 			<Text>Receive +1 [ICON_STRENGTH] Combat Strength for each adjacent unit (King of the Eburones)</Text>
@@ -4204,7 +4207,7 @@
 		</Replace>
 		<!-- = leader ability = -->
 		<Replace Tag="LOC_TRAIT_LEADER_MUTAL_DESCRIPTION" Language="en_US">
-			<Text>Non-capital cities within 6 tiles of the [ICON_CAPITAL] Capital gain +5% to all yields. Other non-capital cities receive -10% to all yields.</Text>
+			<Text>Non-capital cities within 6 tiles of the [ICON_CAPITAL] Capital gain +5% to all yields. Units within 6 tiles of the [ICON_CAPITAL] Capital gain +3 [ICON_STRENGTH] Combat Strength. Starts with the Irrigation [ICON_TechBoosted] Eureka.</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_MUTAL_COMBAT_STRENGTH_NEAR_CAPITAL_DESCRIPTION" Language="en_US">
 			<Text>+3 [ICON_STRENGTH] Combat Strength to units within 6 tiles of the [ICON_CAPITAL] Capital</Text>
@@ -4240,7 +4243,7 @@
 		</Replace>
 		<!-- = leader ability = -->
 		<Replace Tag="LOC_TRAIT_LEADER_FOUNDER_CARTHAGE_DESCRIPTION" Language="en_US">
-			<Text>+1 [ICON_TRADEROUTE] Trade Route capacity for each Government Plaza building. +50% [ICON_PRODUCTION] Production toward [ICON_DISTRICT] districts in the city with the Government Plaza.</Text>
+			<Text>+1 [ICON_TRADEROUTE] Trade Route capacity for each Government Plaza building. +50% [ICON_PRODUCTION] Production toward [ICON_DISTRICT] districts in the city with the Government Plaza.[NEWLINE][NEWLINE]After unlocking Shipbuilding: embarked Settlers gain +2 [ICON_MOVEMENT] Movement and +2 Sight, and embarking/disembarking costs no extra [ICON_MOVEMENT] Movement.</Text>
 		</Replace>
         <!-- = leader ability = -->
         <Replace Tag="LOC_TRAIT_LEADER_LIME_PHOE_AHIRAM_MERCHANT_PRINCES_DESCRIPTION" Language="en_US">
@@ -5245,5 +5248,277 @@
 		<Replace Tag="LOC_CCB_SAT_SAME" Language="en_US"><Text>Select a tile other than the current target.</Text></Replace>
 		<Replace Tag="LOC_CCB_SAT_WAIT" Language="en_US"><Text>Awaiting confirmation…</Text></Replace>
 		<Replace Tag="LOC_CCB_SAT_RETRY" Language="en_US"><Text>No confirmation. Check the launch city and try again.</Text></Replace>
+
+		<!-- CCB audit: missing custom localization keys -->
+		<Replace Tag="LOC_BBG_ABILITY_AOE_MELEE_NAVAL_ESCORT_CIVILIANS_NAME" Language="en_US">
+			<Text>Can escort civilian units at their higher [ICON_MOVEMENT] movement speed.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_ABILITY_ELISABETH_RAIDER_MOVE_PROMOTE_ATTACK_NAME" Language="en_US">
+			<Text>Can promote and attack in the same turn.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_ABILITY_MINAS_COMBAT_REFINING_NAME" Language="en_US">
+			<Text>+10 [ICON_RANGED] Ranged and [ICON_STRENGTH] Melee Combat Strength with Refining.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_ABILITY_NO_SUPPORT_BONUS_NAME" Language="en_US">
+			<Text>No support combat bonus for land ranged and naval ranged units.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_ABILITY_SPEC_OPS_L1_NAME" Language="en_US">
+			<Text>Special Forces: Ranger</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_ABILITY_SPEC_OPS_L1_DESC" Language="en_US">
+			<Text>No [ICON_MOVEMENT] Movement penalty in Woods or Rainforest.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_ABILITY_SPEC_OPS_R1_NAME" Language="en_US">
+			<Text>Special Forces: Alpine</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_ABILITY_SPEC_OPS_R1_DESC" Language="en_US">
+			<Text>No [ICON_MOVEMENT] Movement penalty in Hills.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_ABILITY_SPEC_OPS_L2_NAME" Language="en_US">
+			<Text>Special Forces: Sentry</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_ABILITY_SPEC_OPS_L2_DESC" Language="en_US">
+			<Text>+1 Sight. Can see through Woods and Jungle.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_ABILITY_SUPPORT_NAVAL_MELEE_NAME" Language="en_US">
+			<Text>+2 Support Bonus per adjacent naval unit</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_ABILITY_WAR_CART_ESCORT_CIVILIANS" Language="en_US">
+			<Text>Can escort civilian and support units at their higher [ICON_MOVEMENT] movement speed.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_AOS_ADJENCY_RND_IZ_DESC" Language="en_US">
+			<Text>+{1_num} [ICON_GOLD] Gold from an adjacent Industrial Zone.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_CAESAR_XP_BONUS_BASE_MODIFIER_NAME" Language="en_US">
+			<Text>+50% combat experience. (Veni, Vidi, Vici)</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_CAESAR_XP_BONUS_BASE_MODIFIER_DESC" Language="en_US">
+			<Text>+50% combat experience. (Veni, Vidi, Vici)</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_CAESAR_XP_BONUS_MEDIEVAL_MODIFIER_NAME" Language="en_US">
+			<Text>+100% combat experience. (Veni, Vidi, Vici)</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_CAESAR_XP_BONUS_MEDIEVAL_MODIFIER_DESC" Language="en_US">
+			<Text>+100% combat experience. (Veni, Vidi, Vici)</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_CHANDRA_MOVEMENT_ABILITY_NAME" Language="en_US">
+			<Text>+1 [ICON_MOVEMENT] Movement from a Shrine (Arthashastra)</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_CHANDRA_SIGHT_ABILITY_NAME" Language="en_US">
+			<Text>+1 Sight from a Temple (Arthashastra)</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_DUMMY_RESOURCE_MACEDON_NAME" Language="en_US">
+			<Text>Macedon Dummy Resource</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_GORGO_COMBAT_ABILITY_NAME" Language="en_US">
+			<Text>+1 [ICON_STRENGTH] Combat Strength for each Military policy slot in your current government.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_HUSZAR_DISPLAY_MODIFIER" Language="en_US">
+			<Text>from suzerain City-States: </Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_HUSZAR_NO_CITY_STATE" Language="en_US">
+			<Text>none</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_IGNORE_WOODS_ABILITY_NAME" Language="en_US">
+			<Text>Land units and Great Generals ignore [ICON_MOVEMENT] Movement penalties in Woods and Rainforest. (Religious Conversion)</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_IGNORE_WOODS_MBANDE_ABILITY_NAME" Language="en_US">
+			<Text>Civilian units ignore [ICON_MOVEMENT] Movement penalties in Woods and Rainforest.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_IGNORE_WOODS_MBANDE_ABILITY_DESCRIPTION" Language="en_US">
+			<Text>Civilian units ignore [ICON_MOVEMENT] Movement penalties in Woods and Rainforest.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_OLYMPIA_MELEE_HEAVY_CS_PER_SUZ_ABILITY_NAME" Language="en_US">
+			<Text>+1 [ICON_STRENGTH] Combat Strength against a City-State for each City-State you are suzerain of.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_OLYMPIA_MELEE_HEAVY_CS_PER_SUZ_ABILITY_DESC" Language="en_US">
+			<Text>+1 [ICON_STRENGTH] Combat Strength against a City-State for each City-State you are suzerain of.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_PTOLE_NO_MALUSES_ON_RIVER_ABILITY_NAME" Language="en_US">
+			<Text>After entering the Classical Era, units ignore river [ICON_MOVEMENT] Movement and [ICON_STRENGTH] Combat Strength penalties. (Arrival of Hapi)</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_PYRAMID_DISTRICT_CULTURE_DESC" Language="en_US">
+			<Text>+{1_num} [ICON_CULTURE] Culture from each adjacent Nubian Pyramid.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_PYRAMID_DISTRICT_FAITH_DESC" Language="en_US">
+			<Text>+{1_num} [ICON_FAITH] Faith from each adjacent Nubian Pyramid.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_PYRAMID_DISTRICT_GOLD_DESC" Language="en_US">
+			<Text>+{1_num} [ICON_GOLD] Gold from each adjacent Nubian Pyramid.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_PYRAMID_DISTRICT_PRODUCTION_DESC" Language="en_US">
+			<Text>+{1_num} [ICON_PRODUCTION] Production from each adjacent Nubian Pyramid.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_PYRAMID_DISTRICT_SCIENCE_DESC" Language="en_US">
+			<Text>+{1_num} [ICON_SCIENCE] Science from each adjacent Nubian Pyramid.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_SCOTLAND_XP_RECON_MODIFIER_NAME" Language="en_US">
+			<Text>Recon units gain +50% experience.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_TOMYRIS_BONUS_VS_WOUNDED_UNITS_MEDIEVAL_MODIFIER_DESC" Language="en_US">
+			<Text>+5 [ICON_STRENGTH] Combat Strength vs. wounded units. (Killer of Cyrus)</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_VARANGIAN_BOAT_CS_PER_SUZ_ABILITY_NAME" Language="en_US">
+			<Text>Varangian Guard</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_VARANGIAN_BOAT_CS_PER_SUZ_ABILITY_DESC" Language="en_US">
+			<Text>+1 [ICON_STRENGTH] Combat Strength when attacking for each City-State you are suzerain of. (Varangian Guard)</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_WUZETIAN_COMBAT_FROM_RECON_ABILITY_NAME" Language="en_US">
+			<Text>+3 [ICON_STRENGTH] Combat Strength within 3 tiles of a recon unit. (Manual of Accusation)</Text>
+		</Replace>
+		<Replace Tag="LOC_BBG_WUZETIAN_RECON_GRANT_COMBATSTRENGTH_ABILITY_NAME" Language="en_US">
+			<Text>+3 [ICON_STRENGTH] Combat Strength to land military units within 3 tiles. (Manual of Accusation)</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_ABILITY_AOE_NAVAL_MELEE_GRANT_BONUS_NAME" Language="en_US">
+			<Text>Naval melee units gain +1 Sight and do not end their turn when promoting.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_ABILITY_AOE_NAVAL_MELEE_GRANT_BONUS_DESC" Language="en_US">
+			<Text>{LOC_CCB_ABILITY_AOE_NAVAL_MELEE_GRANT_BONUS_NAME}</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_ABILITY_RTA_PA_CS_NAME" Language="en_US">
+			<Text>+3 [ICON_STRENGTH] Combat Strength when adjacent to a Mountain tile.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_ABILITY_RTA_PA_CS_DESCRIPTION" Language="en_US">
+			<Text>{LOC_CCB_ABILITY_RTA_PA_CS_NAME}</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_ABILITY_RTA_PA_MOVEMENT_NAME" Language="en_US">
+			<Text>+1 [ICON_MOVEMENT] Movement when adjacent to a Mountain tile.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_ABILITY_RTA_PA_MOVEMENT_DESCRIPTION" Language="en_US">
+			<Text>{LOC_CCB_ABILITY_RTA_PA_MOVEMENT_NAME}</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_ABILITY_WAR_OF_RELIGION_IDEOLOGY_ABILITY_NAME" Language="en_US">
+			<Text>Wars of Religion</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_ABL_MI_BONUS_ADJ_TO_TANKS_NAME" Language="en_US">
+			<Text>Combined Arms: +5 [ICON_STRENGTH] Combat Strength.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_ABL_MI_BONUS_ADJ_TO_TANKS_DESC" Language="en_US">
+			<Text>Combined Arms: +5 [ICON_STRENGTH] Combat Strength.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_ACROPOLIS_ADJACENCY_BASE" Language="en_US">
+			<Text>Provides a base +1 [ICON_CULTURE] Culture.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_BLACK_MARKETEER_IZ_ADJACENT_BONUS_DESCRIPTION" Language="en_US">
+			<Text>+{1_num} [ICON_PRODUCTION] Production adjacency from adjacent districts (Black Marketeer).</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_BLACK_MARKETEER_IZ_ADJACENT_BONUS_T1_DESCRIPTION" Language="en_US">
+			<Text>+{1_num} [ICON_PRODUCTION] Production adjacency from adjacent districts (Black Marketeer).</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_BLACK_MARKETEER_IZ_ADJACENT_BONUS_T2_DESCRIPTION" Language="en_US">
+			<Text>+{1_num} [ICON_PRODUCTION] Production adjacency from adjacent districts (Black Marketeer).</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_BLACK_MARKETEER_IZ_ADJACENT_BONUS_T3_DESCRIPTION" Language="en_US">
+			<Text>+{1_num} [ICON_PRODUCTION] Production adjacency from adjacent districts (Black Marketeer).</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_BOOST_TECH_STEALTH_TECHNOLOGY" Language="en_US">
+			<Text>Build 2 Research Labs.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_CH_KONGO_THEATER_ADJACENCY" Language="en_US">
+			<Text>+{1_num} [ICON_GOLD] Gold from an adjacent Theater Square. (Queen of Ndongo and Mtamba)</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_DISTRICT_CAMPUS_YIELD_SCIENCE_FROM_WONDER" Language="en_US">
+			<Text>+{1_iBonus} {2_YieldIcon} from {3_AdjacentSubjectNum} adjacent Wonder {3_AdjacentSubjectNum : plural 1?tile; other?tiles;}.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_DISTRICT_COMMERCIAL_HUB_YIELD_GOLD_FROM_WONDER" Language="en_US">
+			<Text>+{1_iBonus} {2_YieldIcon} from {3_AdjacentSubjectNum} adjacent Wonder {3_AdjacentSubjectNum : plural 1?tile; other?tiles;}.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_DISTRICT_HARBOR_YIELD_GOLD_FROM_WONDER" Language="en_US">
+			<Text>+{1_iBonus} {2_YieldIcon} from {3_AdjacentSubjectNum} adjacent Wonder {3_AdjacentSubjectNum : plural 1?tile; other?tiles;}.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_DISTRICT_HOLY_SITE_YIELD_FAITH_FROM_WONDER" Language="en_US">
+			<Text>+{1_iBonus} {2_YieldIcon} from {3_AdjacentSubjectNum} adjacent Wonder {3_AdjacentSubjectNum : plural 1?tile; other?tiles;}.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_DISTRICT_INDUSTRIAL_ZONE_YIELD_PRODUCTION_FROM_WONDER" Language="en_US">
+			<Text>+{1_iBonus} {2_YieldIcon} from {3_AdjacentSubjectNum} adjacent Wonder {3_AdjacentSubjectNum : plural 1?tile; other?tiles;}.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_DISTRICT_THEATER_YIELD_CULTURE_FROM_WONDER" Language="en_US">
+			<Text>+{1_iBonus} {2_YieldIcon} from {3_AdjacentSubjectNum} adjacent Wonder {3_AdjacentSubjectNum : plural 1?tile; other?tiles;}.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_KONGO_ATTACK_STRENGTH_DESC" Language="en_US">
+			<Text>+3 [ICON_STRENGTH] Combat Strength when attacking units in Woods or Rainforest. (Religious Conversion)</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_KONGO_ATTACK_STRENGTH_NAME" Language="en_US">
+			<Text>{LOC_CCB_KONGO_ATTACK_STRENGTH_DESC}</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_POLISH_HUSSAR_COMBAT_REVERT_NAME" Language="en_US">
+			<Text>+5 [ICON_STRENGTH] Combat Strength after researching Ballistics.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_POLISH_HUSSAR_COMBAT_REVERT_DESC" Language="en_US">
+			<Text>{LOC_CCB_POLISH_HUSSAR_COMBAT_REVERT_NAME}</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_POLISH_HUSSAR_COMBAT_REVERT_MOD_DESC" Language="en_US">
+			<Text>+5 [ICON_STRENGTH] Combat Strength from Ballistics.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_PROJECT_COMPLETION_STRENGTH_BONUS_DESC" Language="en_US">
+			<Text>Satellite Intelligence: +3 [ICON_STRENGTH] Combat Strength.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_RTA_PA_CS" Language="en_US">
+			<Text>{LOC_CCB_ABILITY_RTA_PA_CS_NAME}</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_SANMARTIN_MOUNTED_GENERAL_COMBAT_DESC" Language="en_US">
+			<Text>-5 [ICON_STRENGTH] Combat Strength from an adjacent Great General. ({LOC_UNIT_LEU_GAUCHO_NAME} trait)</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_SANMARTIN_MOUNTED_GENERAL_COMBAT_MOD_DESC" Language="en_US">
+			<Text>{LOC_CCB_SANMARTIN_MOUNTED_GENERAL_COMBAT_DESC}</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_SANMARTIN_MOUNTED_GENERAL_COMBAT_NAME" Language="en_US">
+			<Text>{LOC_CCB_SANMARTIN_MOUNTED_GENERAL_COMBAT_DESC}</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_SETTLER_EMBARK_CONFIG_NAME" Language="en_US">
+			<Text>[COLOR:92,216,92]Settler Embarkation[ENDCOLOR]</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_SETTLER_EMBARK_CONFIG_DESC" Language="en_US">
+			<Text>Allows Settlers to embark earlier, matching coastal expansion pacing.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_SETTLER_EMBARK_CONFIG_BASEGAME_NAME" Language="en_US">
+			<Text>Standard</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_SETTLER_EMBARK_CONFIG_BASEGAME_DESC" Language="en_US">
+			<Text>Firaxis default. Settlers can embark after researching Shipbuilding.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_SETTLER_EMBARK_CONFIG_EARLY_NAME" Language="en_US">
+			<Text>Earlier</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_SETTLER_EMBARK_CONFIG_EARLY_DESC" Language="en_US">
+			<Text>Settlers can embark after researching Sailing.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_SETTLER_MOVEMENT_ABILITY_NAME" Language="en_US">
+			<Text>Settler +1 [ICON_MOVEMENT] Movement. (Magnus)</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_SETTLER_MOVEMENT_ABILITY_DESC" Language="en_US">
+			<Text>Settler +1 [ICON_MOVEMENT] Movement. (Magnus)</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_SM_UNITS_DEFENSE_BONUS_NAME" Language="en_US">
+			<Text>All units gain +3 [ICON_STRENGTH] Combat Strength when defending. (Smart Materials)</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_SM_UNITS_DEFENSE_BONUS_DESC" Language="en_US">
+			<Text>All units gain +3 [ICON_STRENGTH] Combat Strength when defending. (Smart Materials)</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_SUGUBA_FAITH_CITY_CENTER_SUNDIATA" Language="en_US">
+			<Text>+{1_num} [ICON_FAITH] Faith from an adjacent City Center.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_SUGUBA_FAITH_HOLY_SITE_SUNDIATA" Language="en_US">
+			<Text>+{1_num} [ICON_FAITH] Faith from an adjacent Holy Site.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_SUGUBA_FAITH_OASIS_SUNDIATA" Language="en_US">
+			<Text>+{1_num} [ICON_FAITH] Faith from an adjacent Oasis.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_SUGUBA_FAITH_RIVER_SUNDIATA" Language="en_US">
+			<Text>+{1_num} [ICON_FAITH] Faith from an adjacent River.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_SUGUBA_FAITH_THEATER_SUNDIATA" Language="en_US">
+			<Text>+{1_num} [ICON_FAITH] Faith from an adjacent Theater Square.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_TECH_PREDICTIVE_SYSTEMS_DESCRIPTION" Language="en_US">
+			<Text>Improvements, buildings, and districts in all cities are immune to natural disasters.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_THEATER_KONGO_CH_ADJACENCY" Language="en_US">
+			<Text>+{1_num} [ICON_CULTURE] Culture from an adjacent Commercial Hub. (Queen of Ndongo and Mtamba)</Text>
+		</Replace>
+		<Row Tag="LOC_BBG_THEODORA_HIPPODROME_CULTURE" Language="en_US">
+			<Text>+{1_num} [ICON_CULTURE] Culture from an adjacent Hippodrome.</Text>
+		</Row>
 </LocalizedText>
 </GameData>
