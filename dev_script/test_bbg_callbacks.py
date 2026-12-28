@@ -88,6 +88,59 @@ class BBGCallbacks(unittest.TestCase):
         assert(#traders==0)
         """)
 
+    def test_research_after_elimination(self):
+        lua = LuaRuntime()
+        lua.execute("""
+        print=function() end
+        Game={GetCurrentGameTurn=function() return 1 end}
+        GameConfiguration={GetStartTurn=function() return 0 end}
+        PlayerManager={GetAliveMajorIDs=function() return {0,2} end}
+        Players={} PlayerConfigurations={}
+        local chosen={}
+        for _,id in ipairs({0,2}) do
+            PlayerConfigurations[id]={GetLeaderTypeName=function() return 'L' end,
+                GetHandicapTypeID=function() return 1 end}
+            Players[id]={GetCulture=function() return nil end,
+                GetTechs=function() return {
+                    GetResearchingTech=function() return -1 end,
+                    GetScienceYield=function() return 1 end,
+                    HasTech=function() return false end,
+                    SetResearchingTech=function(_,tech) chosen[id]=tech end
+                } end}
+        end
+        """ + function(GAME, "NoMoreStack") + """
+        NoMoreStack()
+        assert(chosen[0]==0 and chosen[2]==0 and chosen[1]==nil)
+        """)
+
+    def test_gilgamesh_player_id_can_match_attacking_unit_id(self):
+        lua = LuaRuntime()
+        lua.execute("""
+        iTrait_GilgameshXPRange=5
+        NO_UNIT=-1 NO_DISTRICT=-1
+        local received=0
+        local unit={GetX=function() return 0 end,GetY=function() return 1 end}
+        local units={FindID=function() return unit end,Members=function() return ipairs({unit}) end}
+        PlayerManager={GetAliveMajorIDs=function() return {0,1,2} end}
+        PlayerConfigurations={} Players={}
+        for id=0,2 do
+            PlayerConfigurations[id]={GetLeaderTypeName=function()
+                return id==2 and "LEADER_GILGAMESH" or "L"
+            end}
+            Players[id]={GetReligion=function() end, GetUnits=function() return units end,
+                GetDiplomacy=function() return {
+                    HasAllied=function(_,pid) return id==0 and pid==2 end,
+                    IsAtWarWith=function(_,pid) return id==2 and pid==1 end
+                } end}
+        end
+        Map={GetPlot=function() return {GetIndex=function() return 0 end} end,
+            GetPlotDistance=function() return 1 end}
+        ApplyGilgameshTrait_XP=function(id) assert(id==2) received=received+1 end
+        """ + function(GAME, "OnGilgaCombatOccurred") + """
+        OnGilgaCombatOccurred(0,2,1,3,-1,-1)
+        assert(received==1)
+        """)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -193,10 +193,10 @@ end
 function NoMoreStack()
 	print("No more stack check turn", Game.GetCurrentGameTurn())
 	if ( Game.GetCurrentGameTurn() ~= GameConfiguration.GetStartTurn()) then
-	for i = 0, PlayerManager.GetAliveMajorsCount() - 1 do
+	for _, i in ipairs(PlayerManager.GetAliveMajorIDs()) do
 		if (PlayerConfigurations[i]:GetLeaderTypeName() ~= "LEADER_SPECTATOR" and PlayerConfigurations[i]:GetHandicapTypeID() ~= 2021024770) then
 			local pPlayerCulture:table = Players[i]:GetCulture();
-			if next(pPlayerCulture) ==  nil  then
+			if pPlayerCulture == nil then
 				print(" forgot to pick a civic")
 			else
 				if pPlayerCulture:GetProgressingCivic() == -1 and pPlayerCulture:GetCultureYield()>0 then
@@ -210,8 +210,8 @@ function NoMoreStack()
 				end
 			end
 			local pPlayerTechs:table = Players[i]:GetTechs();
-			if next(pPlayerCulture) ==  nil  then
-				print(" forgot to pick a civic")
+			if pPlayerTechs == nil then
+				print(" forgot to pick a tech")
 			else
 				if pPlayerTechs:GetResearchingTech() == -1 and pPlayerTechs:GetScienceYield()>0 then
 					print("Player",PlayerConfigurations[i]:GetLeaderTypeName()," forgot to pick a tech")
@@ -344,7 +344,7 @@ function OnGilgaCombatOccurred(attackerPlayerID :number, attackerUnitID :number,
 		
 	for _, iPlayerID in ipairs(PlayerManager.GetAliveMajorIDs()) do
 		local pCheckedPlayer = Players[iPlayerID]
-		if iPlayerID ~= attackerUnitID and iPlayerID ~= defenderPlayerID then
+		if iPlayerID ~= attackerPlayerID and iPlayerID ~= defenderPlayerID then
 			if PlayerConfigurations[iPlayerID]:GetLeaderTypeName() == "LEADER_GILGAMESH" then
 				-- Attacker is allied with Gilgamesh
 				if pDiplomacyAttacker:HasAllied(iPlayerID) == true and pAttackingUnit ~= nil then
