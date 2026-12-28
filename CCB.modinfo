@@ -1242,7 +1242,7 @@
 		</UpdateDatabase>
 		<UpdateDatabase id="BBG_Expanded_Excluded_Adjacencies_WIP">
 			<Properties>
-				<LoadOrder>100011</LoadOrder>
+				<LoadOrder>100010</LoadOrder>
 			</Properties>
 			<Criteria>BBGExpanded_WIP</Criteria>
 			<File>sql/Base/Excluded_Adjacencies.sql</File>
@@ -1600,7 +1600,7 @@
 		</ReplaceUIScript>
 		<ReplaceUIScript id="CCB_MapSearchPanel">
 			<Properties>
-				<LoadOrder>19996</LoadOrder>
+				<LoadOrder>19999</LoadOrder>
 				<LuaContext>MapSearchPanel</LuaContext>
 				<LuaReplace>ui/replacements/mapsearchpanel_ccb.lua</LuaReplace>
 			</Properties>
@@ -1612,7 +1612,7 @@
 		       那排按钮后面加一个 X5 按钮（控件 ID CCBQueueX5Button） -->
 		<ReplaceUIScript id="CCB_ProductionPanel">
 			<Properties>
-				<LoadOrder>19995</LoadOrder>
+				<LoadOrder>19999</LoadOrder>
 				<LuaContext>ProductionPanel</LuaContext>
 				<LuaReplace>ui/replacements/productionpanel_ccb.lua</LuaReplace>
 			</Properties>
@@ -1703,7 +1703,7 @@
 		       否则引擎扫不到、本文件静默失效（详见该文件头注释与 docs\Civ6开发排坑实录.md）。 -->
 		<ImportFiles id="CCB_UI_Loaders">
 			<Properties>
-				<LoadOrder>19997</LoadOrder>
+				<LoadOrder>19999</LoadOrder>
 			</Properties>
 			<File>ui/Loaders/TechAndCivicUnlockables_CCB.lua</File>
 		</ImportFiles>
