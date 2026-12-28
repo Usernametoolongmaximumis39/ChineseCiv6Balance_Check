@@ -294,6 +294,10 @@
 			<!-- Release -->
 			<ModInUse>8af4fe8e-5406-7d72-d9d6-a8f5d1b66e30</ModInUse>
 		</Criteria>
+		<Criteria id="BBGExpanded_Beta">
+			<!-- Beta -->
+			<ModInUse>8af4fe8e-5406-7d72-d9d6-a8f5d1b66e38</ModInUse>
+		</Criteria>
 	</ActionCriteria>
 
 	<!-- defines pre-game mods (e.g. menus, visual, text, etc..) -->
@@ -393,7 +397,7 @@
 
 
 		<!-- colors -->
-		<UpdateColors id="Colors">
+		<UpdateColors id="Colors_InGame">
 		    <Properties>
 		    	<LoadOrder>10000</LoadOrder>
 		    </Properties>
@@ -420,7 +424,7 @@
 			<Criteria>DLC_Vikings</Criteria>
 			<File>sql/DLC_Vikings/_dlc_vikings_utils.sql</File>
 		</UpdateDatabase>
-		<UpdateDatabase id="BBG_Vikings_Vietnam">
+		<UpdateDatabase id="BBG_Vikings_xp1">
 			<Properties>
 				<LoadOrder>11603</LoadOrder>
 			</Properties>
@@ -428,9 +432,9 @@
 			<Criteria>XP1</Criteria>
 			<File>sql/DLC_Vikings/dlc_vikings_xp1.sql</File>
 		</UpdateDatabase>
-		<UpdateDatabase id="BBG_Vikings_xp1">
+		<UpdateDatabase id="BBG_Vikings_nfp">
 			<Properties>
-				<LoadOrder>11603</LoadOrder>
+				<LoadOrder>11610</LoadOrder>
 			</Properties>
 			<Criteria>DLC_Vikings</Criteria>
 			<Criteria>KublaiKhan_Vietnam</Criteria>
@@ -442,13 +446,6 @@
 			</Properties>
 			<Criteria>DLC_Australia</Criteria>
 			<File>sql/DLC_Australia/_dlc_australia_utils.sql</File>
-		</UpdateDatabase>
-		<UpdateDatabase id="bbg_preload_db_indokhmer_updated">
-			<Properties>
-				<LoadOrder>11605</LoadOrder>
-			</Properties>
-			<Criteria>DLC_Indonesia_Khmer</Criteria>
-			<File>sql/DLC_Indonesia_Khmer/_dlc_indo_khmer_utils.sql</File>
 		</UpdateDatabase>
 		<UpdateDatabase id="bbg_preload_db_xp1_updated">
 			<Properties>
@@ -710,7 +707,7 @@
 				<LoadOrder>11629</LoadOrder>
 			</Properties>
 			<Criteria>DLC_Indonesia_Khmer</Criteria>
-			<File>sql/DLC_Indonesia_Khmer/Other.sql</File>
+			<File>sql/DLC_Indonesia_Khmer/Base.sql</File>
 			<File>sql/DLC_Indonesia_Khmer/Khmer.sql</File>
 			<File>sql/DLC_Indonesia_Khmer/Indonesia.sql</File>
 		</UpdateDatabase>
@@ -833,7 +830,6 @@
 			</Properties>
 			<Criteria>Negotiators</Criteria>
 			<File>sql/LP/lp_america_lincoln.sql</File>
-			<File>sql/LP/lp_arabia_saladin_sultan.sql</File>
 			<File>sql/LP/lp_kongo_mbande.sql</File>
 		</UpdateDatabase>
 		<UpdateDatabase id="BBG_Negotiators_XP2">
@@ -855,7 +851,7 @@
 		</UpdateDatabase>
 		<UpdateDatabase id="BBG_Warlords_Persia">
 			<Properties>
-				<LoadOrder>11655</LoadOrder>
+				<LoadOrder>11664</LoadOrder>
 			</Properties>
 			<Criteria>Warlords</Criteria>
 			<Criteria>DLC_Macedon_Persia</Criteria>
@@ -972,6 +968,26 @@
 			<File>sql/BBG_Expanded/Spearthrower.sql</File>
 			<File>sql/BBG_Expanded/Resources.sql</File>
 		</UpdateDatabase>
+		<UpdateDatabase id="BBG_Expanded_Beta">
+			<Properties>
+				<LoadOrder>100000000</LoadOrder>
+			</Properties>
+			<Criteria>BBGExpanded_Beta</Criteria>
+			<Criteria>XP1_AND_XP2</Criteria>
+			<Criteria>DLC_Aztec</Criteria>
+			<Criteria>DLC_Macedon_Persia</Criteria>
+			<Criteria>Byzantium_Gaul</Criteria>
+			<Criteria>GranColombia_Maya</Criteria>
+			<File>sql/BBG_Expanded/Vercingetorix.sql</File>
+			<File>sql/BBG_Expanded/Olympia.sql</File>
+			<File>sql/BBG_Expanded/Thule.sql</File>
+			<File>sql/BBG_Expanded/Te_Kinich.sql</File>
+			<File>sql/BBG_Expanded/Trisong.sql</File>
+			<File>sql/BBG_Expanded/Ahiram.sql</File>
+			<File>sql/BBG_Expanded/Al_Hasan.sql</File>
+			<File>sql/BBG_Expanded/Spearthrower.sql</File>
+			<File>sql/BBG_Expanded/Resources.sql</File>
+		</UpdateDatabase>
 
 
 		<UpdateDatabase id="BBG_XP2_SecretSocieties">
@@ -986,21 +1002,21 @@
 		<!--BBCC-->
 		<UpdateDatabase id="bbcc_configvalues_db">
 	      <Properties>
-	          <LoadOrder>11661</LoadOrder>
+	          <LoadOrder>11701</LoadOrder>
 	      </Properties>
 	      <Criteria>core_bbcc</Criteria>
 	      <File>sql/bbcc/bbcc_configvalues.sql</File>
 	    </UpdateDatabase>
 		<UpdateDatabase id="core_bbcc_db">
 	      <Properties>
-	          <LoadOrder>11662</LoadOrder>
+	          <LoadOrder>11702</LoadOrder>
 	      </Properties>
 	      <Criteria>core_bbcc</Criteria>
 	      <File>sql/bbcc/core_bbcc.sql</File>
 	    </UpdateDatabase>	    
 	    <UpdateDatabase id="no_rng_bbcc_db">
 	      <Properties>
-	          <LoadOrder>11663</LoadOrder>
+	          <LoadOrder>11703</LoadOrder>
 	      </Properties>
 	      <Criteria>core_bbcc</Criteria>
 	      <Criteria>no_rng_bbcc</Criteria>
@@ -1008,7 +1024,7 @@
 	    </UpdateDatabase>
 	    <UpdateDatabase id="cap_bbcc_db">
 	      <Properties>
-	          <LoadOrder>11670</LoadOrder>
+	          <LoadOrder>11704</LoadOrder>
 	      </Properties>
 	      <Criteria>core_bbcc</Criteria>
 	      <Criteria>bbcc_cap</Criteria>
@@ -1035,7 +1051,7 @@
 				<LoadOrder>20000</LoadOrder>
 			</Properties>
 			<Criteria>SVSetting_2</Criteria>
-			<Criteria>xp2</Criteria>
+			<Criteria>XP2</Criteria>
 			<File>sql/victories/new_bbg_sv_2.sql</File>
 		</UpdateDatabase>
 		<UpdateDatabase id="VictoryScienceSetting_1">
@@ -1043,7 +1059,7 @@
 				<LoadOrder>20000</LoadOrder>
 			</Properties>
 			<Criteria>SVSetting_1</Criteria>
-			<Criteria>xp2</Criteria>
+			<Criteria>XP2</Criteria>
 			<File>sql/victories/new_bbg_sv_1.sql</File>
 		</UpdateDatabase>
 		<UpdateDatabase id="VictoryDiploSetting_2">
@@ -1051,7 +1067,7 @@
 				<LoadOrder>20000</LoadOrder>
 			</Properties>
 			<Criteria>DVSetting_2</Criteria>
-			<Criteria>xp2</Criteria>
+			<Criteria>XP2</Criteria>
 			<File>sql/victories/new_bbg_dv_2.sql</File>
 		</UpdateDatabase>
 		<UpdateDatabase id="VictoryDiploSetting_1">
@@ -1059,7 +1075,7 @@
 				<LoadOrder>20000</LoadOrder>
 			</Properties>
 			<Criteria>DVSetting_1</Criteria>
-			<Criteria>xp2</Criteria>
+			<Criteria>XP2</Criteria>
 			<File>sql/victories/new_bbg_dv_1.sql</File>
 		</UpdateDatabase>
 		<UpdateDatabase id="VictoryReligiousSetting_2">
@@ -1199,8 +1215,32 @@
 
 
 
-		<AddGameplayScripts id="Lua">
-			<Criteria>BBGExpanded</Criteria>
+		<AddGameplayScripts id="Lua_BBGExpanded_WIP">
+			<Criteria>BBGExpanded_WIP</Criteria>
+			<Criteria>XP1_AND_XP2</Criteria>
+			<Criteria>DLC_Aztec</Criteria>
+			<Criteria>DLC_Macedon_Persia</Criteria>
+			<Criteria>Byzantium_Gaul</Criteria>
+			<Criteria>GranColombia_Maya</Criteria>
+      		<File>lua/BBG_Expanded/Thule.lua</File>
+      		<File>lua/BBG_Expanded/Te_Kinich.lua</File>
+      		<File>lua/BBG_Expanded/Al_Hasan.lua</File>
+      		<File>lua/BBG_Expanded/Olympia.lua</File>
+    	</AddGameplayScripts>
+		<AddGameplayScripts id="Lua_BBGExpanded_Release">
+			<Criteria>BBGExpanded_Release</Criteria>
+			<Criteria>XP1_AND_XP2</Criteria>
+			<Criteria>DLC_Aztec</Criteria>
+			<Criteria>DLC_Macedon_Persia</Criteria>
+			<Criteria>Byzantium_Gaul</Criteria>
+			<Criteria>GranColombia_Maya</Criteria>
+      		<File>lua/BBG_Expanded/Thule.lua</File>
+      		<File>lua/BBG_Expanded/Te_Kinich.lua</File>
+      		<File>lua/BBG_Expanded/Al_Hasan.lua</File>
+      		<File>lua/BBG_Expanded/Olympia.lua</File>
+    	</AddGameplayScripts>
+		<AddGameplayScripts id="Lua_BBGExpanded_Beta">
+			<Criteria>BBGExpanded_Beta</Criteria>
 			<Criteria>XP1_AND_XP2</Criteria>
 			<Criteria>DLC_Aztec</Criteria>
 			<Criteria>DLC_Macedon_Persia</Criteria>
@@ -1393,8 +1433,7 @@
 		<File>sql/DLC_Nubia/xp2_nubia.sql</File>
 		<File>sql/DLC_Nubia/Nubia_nfp.sql</File>
 		<!-- -->
-		<File>sql/DLC_Indonesia_Khmer/_dlc_indo_khmer_utils.sql</File>
-			<File>sql/DLC_Indonesia_Khmer/Other.sql</File>
+		<File>sql/DLC_Indonesia_Khmer/Base.sql</File>
 			<File>sql/DLC_Indonesia_Khmer/Khmer.sql</File>
 		<File>sql/DLC_Indonesia_Khmer/Indonesia.sql</File>
 		<!-- -->
@@ -1422,7 +1461,6 @@
 		<!-- -->
 		<File>sql/LP/lp_rome_caesar.sql</File>
 		<File>sql/LP/lp_america_lincoln.sql</File>
-		<File>sql/LP/lp_arabia_saladin_sultan.sql</File>
 		<File>sql/LP/Sultan.sql</File>
 		<File>sql/LP/lp_kongo_mbande.sql</File>
 		<File>sql/LP/Tokugawa.sql</File>
