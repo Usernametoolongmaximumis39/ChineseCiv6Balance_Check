@@ -14,7 +14,7 @@ Optional environment:
                     When set, LOC_ keys referenced by CCB source are compared
                     against the base-game text and every CCB-defined key must
                     exist in lang/english.xml AND lang/chinese.xml. Without it,
-                    only keys with a LOC_BBG_/LOC_CCB_ prefix are checked.
+                    only keys containing _BBG_ or _CCB_ are checked.
 """
 
 from __future__ import annotations
@@ -90,12 +90,14 @@ def strip_xml_comments(text: str) -> str:
 
 
 def strip_sql_comments(text: str) -> str:
-    """Remove -- line comments first, then /* */ block comments.
-
-    Order matters: a /* inside a -- comment must not open a block.
-    """
-    text = re.sub(r"--[^\n]*", "", text)
-    return re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    """Keep quoted literals and line numbers intact when removing comments."""
+    token = re.compile(
+        r"""'(?:''|[^'])*'|"(?:""|[^"])*"|`[^`]*`|\[[^\]]*\]|--[^\n]*|/\*.*?(?:\*/|\Z)""", re.S
+    )
+    def replace(m: re.Match) -> str:
+        part = m.group()
+        return " " + "\n" * part.count("\n") if part.startswith(("--", "/*")) else part
+    return token.sub(replace, text)
 
 
 def read_text(path: Path) -> str:
@@ -103,43 +105,20 @@ def read_text(path: Path) -> str:
 
 
 def split_sql_statements(sql: str) -> list[tuple[int, str]]:
-    """Split SQL into (line, statement) tuples, honouring '...' strings.
-
-    Comments are removed before splitting; Civ6 SQL has no BEGIN/END blocks.
-    """
-    out: list[tuple[int, str]] = []
-    buf: list[str] = []
-    in_str = False
-    line = 1
-    i, n = 0, len(sql)
-    while i < n:
-        c = sql[i]
-        if c == "\n":
-            line += 1
-        if in_str:
-            buf.append(c)
-            if c == "'":
-                if i + 1 < n and sql[i + 1] == "'":   # '' escape
-                    buf.append("'")
-                    i += 2
-                    continue
-                in_str = False
-        else:
-            if c == "'":
-                in_str = True
-                buf.append(c)
-            elif c == ";":
-                stmt = "".join(buf).strip()
-                if stmt:
-                    start_line = line - stmt.count("\n")
-                    out.append((start_line, stmt))
-                buf = []
-            else:
-                buf.append(c)
-        i += 1
-    tail = "".join(buf).strip()
+    """Use SQLite's tokenizer for quoted semicolons and trigger bodies."""
+    out = []
+    start, line = 0, 1
+    for end in (m.end() for m in re.finditer(";", sql)):
+        chunk = sql[start:end]
+        if not sqlite3.complete_statement(chunk):
+            continue
+        if chunk[:-1].strip():
+            out.append((line + chunk.count("\n") - chunk.lstrip().count("\n"), chunk.strip()))
+        line += chunk.count("\n")
+        start = end
+    tail = sql[start:].strip()
     if tail:
-        out.append((line - tail.count("\n"), tail))
+        out.append((line + sql[start:].rstrip().count("\n") - tail.count("\n"), tail))
     return out
 
 
@@ -345,7 +324,9 @@ def parse_lang(path: Path, report: Report, base_tags: set[str] | None) -> dict[s
         if len(rows) > 1:
             texts = {t for _, _, t in rows}
             lines = ", ".join(str(l) for l, _, _ in rows)
-            if len(texts) > 1:
+            if any(kind == "Row" for _, kind, _ in rows[1:]):
+                report.error(f"{rel}: duplicate INSERT for {tag} at lines {lines}")
+            elif len(texts) > 1:
                 report.error(f"{rel}: duplicate Tag {tag} with differing text at lines {lines}")
             else:
                 report.warn(f"{rel}: duplicate Tag {tag} with identical text at lines {lines}")
@@ -387,7 +368,9 @@ def collect_referenced_loc(listed: list[str]) -> dict[str, set[str]]:
         if not path.exists():
             continue
         text = read_text(path)
-        if rel.endswith((".sql", ".lua")):
+        if rel.endswith(".lua"):
+            text = re.sub(r"--[^\n]*", "", text)
+        elif rel.endswith(".sql"):
             text = strip_sql_comments(text)
         else:
             text = strip_xml_comments(text)
@@ -398,12 +381,11 @@ def collect_referenced_loc(listed: list[str]) -> dict[str, set[str]]:
     return refs
 
 
-def check_loc_keys(report: Report, refs: dict[str, set[str]], cn: dict[str, str], en: dict[str, str]) -> None:
-    game_dir = detect_game_dir()
-    base_tags = load_base_loc_tags(game_dir) if game_dir else None
+def check_loc_keys(report: Report, refs: dict[str, set[str]], cn: dict[str, str], en: dict[str, str],
+                   base_tags: set[str] | None) -> None:
     if base_tags is None:
-        report.notice("CIV6_GAME_DIR not set and game install not found: only LOC_BBG_*/LOC_CCB_* keys are checked")
-        own = {k: v for k, v in refs.items() if re.match(r"LOC_(BBG|CCB)_", k)}
+        report.notice("CIV6_GAME_DIR not set and game install not found: only keys containing _BBG_ or _CCB_ are checked")
+        own = {k: v for k, v in refs.items() if re.search(r"_(BBG|CCB)_", k)}
     else:
         own = {k: v for k, v in refs.items() if k not in base_tags}
     for key in sorted(own):
@@ -414,7 +396,7 @@ def check_loc_keys(report: Report, refs: dict[str, set[str]], cn: dict[str, str]
         if not (missing_cn or missing_en):
             continue
         msg = f"{key} missing in " + ("chinese.xml" if missing_cn else "") + ("/" if missing_cn and missing_en else "") + ("english.xml" if missing_en else "") + f"  <- {where}"
-        if external_only:
+        if external_only and not re.search(r"_(BBG|CCB)_", key):
             report.notice(f"(external-mod key?) {msg}")
         else:
             report.error(msg)
@@ -456,7 +438,7 @@ def check_sql(report: Report, listed: list[str]) -> None:
                     msg = str(exc).lower()
                     if any(s in msg for s in SCHEMA_ABSENT):
                         continue
-                    if any(s in msg for s in SYNTAX) or "has no column named" in msg:
+                    if isinstance(exc, sqlite3.IntegrityError) or any(s in msg for s in SYNTAX) or "has no column named" in msg:
                         report.error(f"SQL error in {rel}:{line}: {exc}")
                     else:
                         report.warn(f"SQL warning in {rel}:{line}: {exc}")
@@ -508,7 +490,7 @@ def main() -> int:
     en = parse_lang(ROOT / "lang" / "english.xml", report, base_tags)
 
     refs = collect_referenced_loc(listed)
-    check_loc_keys(report, refs, cn, en)
+    check_loc_keys(report, refs, cn, en, base_tags)
     check_placeholders(report, cn, en)
 
     check_sql(report, listed)
