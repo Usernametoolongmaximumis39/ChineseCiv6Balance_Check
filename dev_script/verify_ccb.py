@@ -178,6 +178,38 @@ def action_context(action: ET.Element) -> str | None:
     return None
 
 
+def check_quest_loader(report: Report, root: ET.Element, listed: set[str]) -> set[str]:
+    config = "config/CCB_QuestLoader.sql"
+    if config not in listed:
+        return set()
+    front = [e.text.strip() for e in root.findall("./FrontEndActions/UpdateDatabase/File") if e.text]
+    if front.count(config) != 1:
+        report.error(f"{config} must run once in FrontEndActions")
+        return set()
+    # Evaluate the actual UPDATE against a disposable configuration row.
+    db = sqlite3.connect(":memory:")
+    try:
+        db.execute("CREATE TABLE GameCores(GameCore TEXT PRIMARY KEY, PackageId TEXT, DllPrefix TEXT)")
+        db.execute("INSERT INTO GameCores(GameCore) VALUES ('Expansion2')")
+        db.execute(read_text(ROOT / config))
+        result = db.execute("SELECT PackageId, DllPrefix FROM GameCores WHERE GameCore='Expansion2'").fetchone()
+    except (OSError, sqlite3.Error) as exc:
+        report.error(f"{config}: {exc}")
+        return set()
+    finally:
+        db.close()
+    if not result or not all(result):
+        report.error(f"{config}: incomplete Expansion2 configuration")
+        return set()
+    package, prefix = result
+    if package.lower() != root.get("id", "").lower():
+        report.error(f"{config}: PackageId {package} differs from active Mod ID")
+    loader = f"Binaries/Win64/{prefix}_FinalRelease.dll"
+    if loader not in listed:
+        report.error(f"{config}: DllPrefix requires {loader} in Files")
+    return {loader}
+
+
 def check_modinfo(report: Report, root: ET.Element) -> tuple[list[str], set[str]]:
     criteria = defined_criteria(root)
     for cid, count in criteria.items():
@@ -274,6 +306,7 @@ def check_modinfo(report: Report, root: ET.Element) -> tuple[list[str], set[str]
                 msg = f"LoadOrder collision {where}: {names} (engine uses manifest order)"
                 (report.error if STRICT else report.warn)(msg)
 
+    referenced.update(check_quest_loader(report, root, listed_set))
     for dep in sorted(referenced):
         if not dep.endswith(".dep") or not (ROOT / dep).is_file():
             continue

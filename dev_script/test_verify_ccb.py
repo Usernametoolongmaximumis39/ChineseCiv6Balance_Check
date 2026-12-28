@@ -79,6 +79,16 @@ CREATE TRIGGER tr AFTER INSERT ON t BEGIN
         self.assertIn("Duplicate file", self.report.errors[0])
         self.assertFalse(self.report.warnings)
 
+    def test_loader_uses_active_id_and_prefix(self):
+        config = "config/CCB_QuestLoader.sql"
+        self.write(config, "UPDATE GameCores SET PackageId='wrong', DllPrefix='Missing' WHERE GameCore='Expansion2';")
+        mod = ET.fromstring(f"""<Mod id="active"><FrontEndActions><UpdateDatabase>
+            <File>{config}</File></UpdateDatabase></FrontEndActions></Mod>""")
+        v.check_quest_loader(self.report, mod, {config})
+        self.assertEqual(len(self.report.errors), 2)
+        self.assertIn("PackageId", self.report.errors[0])
+        self.assertIn("DllPrefix", self.report.errors[1])
+
     def test_missing_own_key_in_expanded(self):
         v.check_loc_keys(self.report, {"LOC_CCB_X": {"lua/BBG_Expanded/test.lua"}},
                          {}, {}, {("LOC_CCB_X", "zh_Hans_CN")})
