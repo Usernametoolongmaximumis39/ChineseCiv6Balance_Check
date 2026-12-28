@@ -1742,9 +1742,6 @@
 		<Replace Tag="LOC_ABILITY_FASCISM_ATTACK_BUFF_DESCRIPTION" Language="en_US">
 			<Text>+5 [ICON_STRENGTH] Combat Strength from the Fascism government.</Text>
 		</Replace>
-		<Replace Tag="LOC_ABILITY_HEAVY_CHARIOT_DESCRIPTION" Language="en_US">
-			<Text>+1 [ICON_MOVEMENT] Movement if starting in open terrain.</Text>
-		</Replace>
 		<Replace Tag="LOC_BBG_ABILITY_SUPPORT_NAVAL_MELEE_DESC" Language="en_US">
 			<Text>+2 Support Bonus per adjacent naval unit</Text>
 		</Replace>
@@ -4127,16 +4124,7 @@
 
 		<!-- == GAUL == -->
 		<!-- = civilization ability = -->
-		<Replace Tag="LOC_TRAIT_CIVILIZATION_GAUL_DESCRIPTION" Language="en_US">
-			<Text>Quarries provide a standard adjacency for all [ICON_DISTRICT] districts (doubled for the Oppidum), mines provide a minor adjacency bonus for all [ICON_DISTRICT] districts. Specialty [ICON_DISTRICT] districts do not receive a minor adjacency for being adjacent to another district and these districts cannot be built adjacent to the City Center.[NEWLINE][ICON_BULLET]Bias: T3 Iron, T4 Quarry Resources, T5 Minable Resources.</Text>
-		</Replace>
 		<!-- = leader ability = -->
-		<Replace Tag="LOC_TRAIT_LEADER_AMBIORIX_DESCRIPTION" Language="en_US">
-			<Text>Mines trigger a Culture Bomb on adjacent unowned tiles. Melee and anti-cavalry units receive +1 [ICON_STRENGTH] Combat Strength for each adjacent unit.[NEWLINE][NEWLINE]After unlocking Bronze Working, training a military unit grants [ICON_CULTURE] Culture equal to 25% of that unit's cost.</Text>
-		</Replace>
-		<Replace Tag="LOC_ABILITY_AMBIORIX_NEIGHBOR_COMBAT_BONUS_DESCRIPTION" Language="en_US">
-			<Text>Receive +1 [ICON_STRENGTH] Combat Strength for each adjacent unit (King of the Eburones)</Text>
-		</Replace>
         <Replace Tag="LOC_TRAIT_LEADER_SUK_GALLIC_WAR_NAME" Language="en_US">
 			<Text>Gallic Confederation</Text>
 		</Replace>
@@ -4150,16 +4138,7 @@
 			<Text>[ICON_STRENGTH] Combat Strength +1 per type of vassalized City-State.</Text>
 		</Replace>
 		<!-- = unique district = -->
-		<Replace Tag="LOC_DISTRICT_OPPIDUM_DESCRIPTION" Language="en_US">
-			<Text>A district unique to Gaul that is cheaper and available earlier than the district it replaces, the Industrial Zone. The Oppidum district is defensible with a ranged attack.[NEWLINE][NEWLINE]+2 [ICON_PRODUCTION] Production adjacency bonus from Quarries and Strategic resources. Triggers a Culture Bomb of unowned territory when completed.</Text>
-		</Replace>
 		<!-- = unique unit = -->
-		<Replace Tag="LOC_ABILITY_GAESATAE_DESCRIPTION" Language="en_US">
-			<Text>+10 [ICON_STRENGTH] Combat Strength against units with a higher base Combat Strength.[NEWLINE][ICON_BULLET] +5 [ICON_STRENGTH] Combat Strength vs. district defenses.</Text>
-		</Replace>
-		<Replace Tag="LOC_ABILITY_AMBIORIX_COMBAT_BONUS_DESC" Language="en_US">
-			<Text>King of the Éburons</Text> <!-- This is the name of the bonus, it will preview like this "[NameOfTheBonus] ([NameOfTheAdjacentUnit]) : +X" for instance : "Roi des Éburons (Archer) : +1" in french with one archer next to the unit-->
-		</Replace>
 <!-- == MACEDON == -->
 		<!-- = civilization ability = -->
 		<Replace Tag="LOC_TRAIT_LEADER_HELLENISTIC_FUSION_DESCRIPTION" Language="en_US">
@@ -4169,9 +4148,6 @@
 			<Text>Receive boosts upon city conquest: +20% [ICON_PRODUCTION] Production in all cities for 10 [ICON_TURN] turns, as well as a [ICON_TechBoosted] Eureka for each Encampment or Campus in the conquered city and an [ICON_CivicBoosted] Inspiration for each Holy Site or Theater Square.[NEWLINE][ICON_BULLET]Bias: None.</Text>
 		</Replace>
 		<!-- = leader ability (Alexander) = -->
-		<Replace Tag="LOC_TRAIT_LEADER_TO_WORLDS_END_DESCRIPTION" Language="en_US">
-			<Text>Combat victories provide [ICON_SCIENCE] Science equal to 20% of the [ICON_STRENGTH] Combat Strength of the defeated unit (on Online speed). Cities do not incur war weariness. All military units heal completely when this player captures a city with a world wonder. Gain the Hetairoi unique unit when they research the Horseback Riding technology.</Text>
-		</Replace>
         <!-- = leader ability (Olympia) = -->
 		<Replace Tag="LOC_TRAIT_LEADER_JFD_CABEIRI_MYSTERIES_DESCRIPTION" Language="en_US">
 			<Text>Receives an [ICON_ENVOY] envoy from founding a Pantheon. Assigning [ICON_ENVOY] envoys to city states grants [ICON_GreatGeneral] great general and [ICON_GreatProphet] prophet points, doubling if militaristic or religious. [NEWLINE]Cities with a Basilikoi and following Olympia's [ICON_RELIGION] religion give 1 [ICON_SCIENCE] science per [ICON_CITIZEN] population and get 1 [ICON_ENVOY] envoy. +2 [ICON_STRENGTH] Combat Strength in attack per suzed city state for melee and heavy cavalry units.</Text>
@@ -4180,37 +4156,13 @@
 		<Text>Cabeiri Mysteries</Text>
         </Replace>
 		<!-- = unique unit = -->
-		<Replace Tag="LOC_UNIT_MACEDONIAN_HYPASPIST_DESCRIPTION" Language="en_US">
-			<Text>Macedonian unique melee unit that replaces the Swordsman. +10 [ICON_STRENGTH] Combat Strength when besieging districts. Receives +50% Additional Support Bonus.</Text>
-		</Replace>
-		<Replace Tag="LOC_ABILITY_HYPASPIST_DESCRIPTION" Language="en_US">
-			<Text>+10 [ICON_STRENGTH] Combat Strength when besieging districts.[NEWLINE][ICON_BULLET] +50% Support Bonus.</Text>
-		</Replace>
-		<Replace Tag="LOC_ABILITY_HYPASPIST_SIEGE_BONUS_DESCRIPTION" Language="en_US">
-			<Text>+10 [ICON_STRENGTH] Combat Strength when besieging a district</Text>
-		</Replace>
 		<!-- = unique unit = -->
-		<Replace Tag="LOC_UNIT_MACEDONIAN_HETAIROI_DESCRIPTION" Language="en_US">
-			<Text>Macedonian unique classical era heavy cavalry unit unlocked at Horseback Riding when Alexander is their leader. Additional +5 [ICON_STRENGTH] Combat Strength when adjacent to a [ICON_GREATGENERAL] Great General from any era. +5 [ICON_GREATGENERAL] Great General points when killing an enemy unit. Starts with [ICON_PROMOTION] free Promotion.</Text>
-		</Replace>
 		<!-- = unique building = -->
-		<Replace Tag="LOC_BUILDING_BASILIKOI_PAIDES_DESCRIPTION" Language="en_US">
-			<Text>A building unique to Macedon. +25% combat experience for all melee, ranged land units, and Hetairoi trained in this city. Gain [ICON_SCIENCE] Science equal to 20% of the unit's [ICON_PRODUCTION] Production cost when a non-civilian unit is trained in this city.[NEWLINE][NEWLINE]May not be built in an Encampment district that already has a Stable.</Text>
-		</Replace>
-		<Replace Tag="LOC_BUILDING_BASILIKOI_PAIDES_EXPANSION2_DESCRIPTION" Language="en_US">
-			<Text>A building unique to Macedon. +25% combat experience for all melee, ranged land units, and Hetairoi trained in this city. Gain [ICON_SCIENCE] Science equal to 20% of the unit's [ICON_PRODUCTION] Production cost when a non-civilian unit is trained in this city.[NEWLINE][NEWLINE]Strategic Resource Stockpiles increased +10 (on Standard speed).[NEWLINE][NEWLINE]May not be built in an Encampment district that already has a Stable.[NEWLINE][NEWLINE]+2 [ICON_RESOURCE_IRON] Iron per turn once discovered.</Text>
-		</Replace>
 <!-- == MAYA == -->
 		<!-- = civilization ability = -->
-		<Replace Tag="LOC_TRAIT_CIVILIZATION_MAYAB_DESCRIPTION" Language="en_US">
-			<Text>Settling adjacent to Fresh Water and Coast does not provide extra [ICON_HOUSING] Housing. The Palace receives +1 [ICON_HOUSING] Housing. +1 [ICON_AMENITIES] Amenity for every Luxury adjacent to the City Center.[NEWLINE][NEWLINE]Farms provides an additional +1 [ICON_HOUSING] Housing, +1 [ICON_PRODUCTION] Production for every adjacent Observatory, and +1 [ICON_GOLD] Gold.[NEWLINE][NEWLINE]Plantations provide +1 [ICON_SCIENCE] Science for each adjacent Observatory and an additional +1 [ICON_SCIENCE] Science with Education.[NEWLINE][NEWLINE][ICON_BULLET]Bias: T3 Plantation Luxuries, T4 Bananas. Special "Hydrophobic".</Text>
-		</Replace>
 		<!-- = leader ability = -->
 		<Replace Tag="LOC_TRAIT_LEADER_MUTAL_DESCRIPTION" Language="en_US">
 			<Text>Non-capital cities within 6 tiles of the [ICON_CAPITAL] Capital gain +5% to all yields. Units within 6 tiles of the [ICON_CAPITAL] Capital gain +3 [ICON_STRENGTH] Combat Strength. Starts with the Irrigation [ICON_TechBoosted] Eureka.</Text>
-		</Replace>
-		<Replace Tag="LOC_ABILITY_MUTAL_COMBAT_STRENGTH_NEAR_CAPITAL_DESCRIPTION" Language="en_US">
-			<Text>+3 [ICON_STRENGTH] Combat Strength to units within 6 tiles of the [ICON_CAPITAL] Capital</Text>
 		</Replace>
 		<!-- = leader ability = -->
 		<Replace Tag="LOC_TRAIT_LEADER_LL_TEKINICH_II_WRATH_OF_VENUS_DESC" Language="en_US">
@@ -4232,15 +4184,8 @@
 			<Text>[ICON_STRENGTH] Combat Strength +4 (Wrath of Venus)</Text>
 		</Replace>
 		<!-- = unique district = -->
-		<Replace Tag="LOC_DISTRICT_OBSERVATORY_DESCRIPTION" Language="en_US">
-
-			<Text>A district unique to Maya that replaces the Campus and has unique adjacencies.[NEWLINE][NEWLINE]+1 [ICON_SCIENCE] Science for each adjacent Plantation.[NEWLINE]+1 [ICON_SCIENCE] Science for every two adjacent Farm or district tiles.[NEWLINE]+2 [ICON_SCIENCE] Science for each adjacent Geothermal Fissure.[NEWLINE]+1 [ICON_HOUSING] Housing.</Text>
-		</Replace>
 <!-- == PHOENICIA == -->
 		<!-- = civilization ability = -->
-		<Replace Tag="LOC_TRAIT_CIVILIZATION_MEDITERRANEAN_COLONIES_DESCRIPTION" Language="en_US">
-			<Text>Begin the game with the Writing technology [ICON_TechBoosted] Eureka. Coastal cities founded by Phoenicia and located on the same continent as the Phoenician [ICON_CAPITAL] Capital are 100% Loyal. Settlers gain +2 [ICON_MOVEMENT] Movement and +2 sight range while embarked. Settlers ignore additional [ICON_MOVEMENT] Movement costs from embarking and disembarking.[NEWLINE][ICON_BULLET]Bias: T1 Coast.</Text>
-		</Replace>
 		<!-- = leader ability = -->
 		<Replace Tag="LOC_TRAIT_LEADER_FOUNDER_CARTHAGE_DESCRIPTION" Language="en_US">
 			<Text>+1 [ICON_TRADEROUTE] Trade Route capacity for each Government Plaza building. +50% [ICON_PRODUCTION] Production toward [ICON_DISTRICT] districts in the city with the Government Plaza.[NEWLINE][NEWLINE]After unlocking Shipbuilding: embarked Settlers gain +2 [ICON_MOVEMENT] Movement and +2 Sight, and embarking/disembarking costs no extra [ICON_MOVEMENT] Movement.</Text>
@@ -4253,9 +4198,6 @@
 		<Text>Merchant Princes</Text>
         </Replace>
 		<!-- = unique district = -->
-		<Replace Tag="LOC_DISTRICT_COTHON_DESCRIPTION" Language="en_US">
-			<Text>A district unique to Phoenicia for naval activity in your city. Replaces the Harbor district and cheaper to build. Must be built on Coast or Lake Terrain adjacent to land.[NEWLINE][NEWLINE]+25% [ICON_PRODUCTION] Production towards naval units and Settlers in this city.</Text>
-		</Replace>
         <!-- = unique building = -->
         <Replace Tag="LOC_LEADER_BUILDING_LIME_PHOE_AHIRAM_TOMB_DESCRIPTION" Language="en_US">
             <Text>Replaces the Library. Provides +1 [ICON_SCIENCE] Science per [ICON_GREATADMIRAL] Great Admiral recruited. [NEWLINE] Doesn't cost maintenance.</Text>
@@ -5618,5 +5560,102 @@
 			<Text>All military units gain +20 HP healing per turn.</Text>
 		</Replace>
 
+		<!-- BBG Expanded -->
+		<Replace Tag="LOC_CCB_Campus_Argentina_Pasture_DESCRIPTION" Language="en_US">
+			<Text>+{1_inum} [ICON_SCIENCE] Science from adjacent Pastures.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_HolySite_Argentina_Pasture_DESCRIPTION" Language="en_US">
+			<Text>+{1_inum} [ICON_FAITH] Faith from adjacent Pastures.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_IndustrialZone_Argentina_Pasture_DESCRIPTION" Language="en_US">
+			<Text>+{1_inum} [ICON_PRODUCTION] Production from adjacent Pastures.</Text>
+		</Replace>
+		<Replace Tag="LOC_CCB_Theater_Argentina_Pasture_DESCRIPTION" Language="en_US">
+			<Text>+{1_inum} [ICON_CULTURE] Culture from adjacent Pastures.</Text>
+		</Replace>
+		<Replace Tag="LOC_MODIFIER_CCB_ESCHER_UA_COMMERCIAL_ADJ_MOUNTAIN" Language="en_US">
+			<Text>+{1_num} [ICON_GOLD] Gold from adjacent Mountains.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_CCB_FINLAND_DISABLE_UNIT_BUILDER_PLANT_FOREST_NAME" Language="en_US">
+			<Text>Can plant Woods within 2 tiles of old-growth Woods. (From {LOC_TRAIT_CIVILIZATION_MER_KALEVALA_NAME})</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_CCB_FINLAND_DISABLE_UNIT_BUILDER_PLANT_FOREST_DESCRIPTION" Language="en_US">
+			<Text>{LOC_ABILITY_CCB_FINLAND_DISABLE_UNIT_BUILDER_PLANT_FOREST_NAME}</Text>
+		</Replace>
+		<Replace Tag="LOC_TRAIT_LEADER_JFD_CABEIRI_MYSTERIES_ENVOY_NOTIFICATION" Language="en_US">
+			<Text>We rejoice in the glory of the gods. Gained +{1_Num} [COLOR_GREEN][ICON_ENVOY] Envoys[ENDCOLOR].</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_MER_SISSI_NAME" Language="en_US">
+			<Text>Sissi</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_MER_SISSI_DESCRIPTION" Language="en_US">
+			<Text>Finnish unique Modern Era melee unit that replaces Infantry. Double flanking bonuses. Can attack at 1 [ICON_Range] Range with 75 [ICON_Ranged] Ranged Strength. Requires no resources for maintenance.</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LEU_GAUCHO_NAME" Language="en_US">
+			<Text>Gaucho</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_LEU_GAUCHO_DESCRIPTION" Language="en_US">
+			<Text>Argentine unique Modern Era melee unit that replaces Infantry. Unlocked by Mobilization. Ignores Zone of Control and gains no [ICON_STRENGTH] Combat Strength bonus from Great Generals.</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_CACAXTLA" Language="en_US">
+			<Text>Cacaxtla</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_CALIXTLAHUACA" Language="en_US">
+			<Text>Calixtlahuaca</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_CANTONA" Language="en_US">
+			<Text>Cantona</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_COYOACAN" Language="en_US">
+			<Text>Coyoacán</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_CUICUILCO" Language="en_US">
+			<Text>Cuicuilco</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_HUAMANGO" Language="en_US">
+			<Text>Huamango</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_HUANDACAREO" Language="en_US">
+			<Text>Huandacareo</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_IHUATZIO" Language="en_US">
+			<Text>Ihuatzio</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_MONTE_ALBAN" Language="en_US">
+			<Text>Monte Albán</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_PATZCUARO" Language="en_US">
+			<Text>Pátzcuaro</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_TEOTENANGO" Language="en_US">
+			<Text>Teotenango</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_TINGAMBATO" Language="en_US">
+			<Text>Tingambato</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_TINGUINDIN" Language="en_US">
+			<Text>Tingüindín</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_TLACOCHCALCO" Language="en_US">
+			<Text>Tlacochcalco</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_TZACAPU" Language="en_US">
+			<Text>Tzacapu</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_TZINTZUNTZAN" Language="en_US">
+			<Text>Tzintzuntzan</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_XOCHITECATL" Language="en_US">
+			<Text>Xochitécatl</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_YAGUL" Language="en_US">
+			<Text>Yagul</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_ZAACHILA" Language="en_US">
+			<Text>Zaachila</Text>
+		</Replace>
+		<Replace Tag="LOC_CITY_NAME_ZINAPECUARO" Language="en_US">
+			<Text>Zinapécuaro</Text>
+		</Replace>
 </LocalizedText>
 </GameData>

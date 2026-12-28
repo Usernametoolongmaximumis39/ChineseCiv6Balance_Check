@@ -3577,9 +3577,6 @@
 		<Replace Tag="LOC_GREATPERSON_EUCLID_ACTIVE" Language="zh_Hans_CN">
 			<Text>创作 1 本 [ICON_GreatWork_WRITING] 巨著《几何原本》，提供 +2 [ICON_CULTURE] 文化值 +2 [ICON_Science] 科技值。</Text>
 		</Replace>
-		<Replace Tag="LOC_GREATPERSON_EUCLID_ACTIVE" Language="zh_Hans_CN">
-			<Text>创作 1 本 [ICON_GreatWork_WRITING] 巨著《几何原本》，提供 +2 [ICON_CULTURE] 文化值 +2 [ICON_Science] 科技值。</Text>
-		</Replace>
 		<Replace Tag="LOC_GREATWORK_EUCLID_NAME" Language="zh_Hans_CN">
 			<Text>《几何原本》</Text>
 		</Replace>
@@ -3785,9 +3782,6 @@
 			<Text>攻击市中心时-5 [ICON_Strength] 战斗力</Text>
 		</Replace>
 
-		<Replace Tag="LOC_ABILITY_GAESATAE_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>对基础战斗力更高的单位+10 [ICON_STRENGTH] 战斗力。[NEWLINE][ICON_BULLET]对区域防御+5 [ICON_STRENGTH] 战斗力。</Text>
-		</Replace>
 		<Replace Tag="LOC_ABILITY_HEAVY_CHARIOT_MODIFIER_DESCRIPTION" Language="zh_Hans_CN">
 			<Text>在开阔地形上开始回合时+1 [ICON_MOVEMENT] 移动力。</Text>
 		</Replace>
@@ -7535,92 +7529,14 @@
 		</Replace>
 
 		<!-- = TeK'inich II missing diplo = -->
-		<Replace Tag="LOC_DIPLO_FIRST_MEET_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>一位新来者。你的到来未曾被预告。我是奥克斯维察的君主，对你带来的东西感到好奇。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_FIRST_MEET_VISIT_RECIPIENT_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>我的一位忠实附庸就在附近：我们可以利用它来会面。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_FIRST_MEET_NEAR_INITIATOR_POSITIVE_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>我将加入目光锐利的观星者与臂膀强健的战士之列。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_FIRST_MEET_NO_MANS_INFO_EXCHANGE_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>你尚未告知我关于你城市的任何信息。我想知道以你之名竖立了哪些宏伟纪念碑，以及你观看到哪些星辰。</Text>
-		</Replace>
 		<Replace Tag="LOC_DIPLO_GREETING_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
 			<Text>向您致意！</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_ACCEPT_DELEGATION_FROM_HUMAN_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>将为您的代表分配一处新居所，并配备我亲自挑选的仆从和卫兵。这是我的荣幸。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_REJECT_DELEGATION_FROM_HUMAN_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>我们尚未为您的代表建造合适的住所。或许改日吧。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_DELEGATION_FROM_AI_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>我已向您的城市派遣了一位使节。请根据其声望予以接待，但无需为其配备仆从：他自带仆从。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_ACCEPT_OPEN_BORDERS_FROM_HUMAN_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>允许您的士兵通行，并将有仪仗战士陪同。此乃与其身份相称之礼遇。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_REJECT_OPEN_BORDERS_FROM_HUMAN_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>我未收到惯常的献祭。边境保持关闭。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_OPEN_BORDERS_FROM_AI_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>我要求自由穿越您的边境。这将有助于消除威胁，而我也会进行必要的献祭。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_ACCEPT_DECLARE_FRIEND_FROM_HUMAN_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>我将满足您的愿望，因这亦是众神所愿。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_REJECT_DECLARE_FRIEND_FROM_HUMAN_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>大星位不利。此日缔结的任何友谊都将注定失败。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_DECLARE_FRIEND_FROM_AI_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>我的祭司们一致认为星象有利。奥克斯维察请求与您结好。</Text>
 		</Replace>
 		<Replace Tag="LOC_DIPLO_ACCEPT_DECLARE_FRIEND_FROM_AI_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
 			<Text>太好了！这会让我们的敌人好好思量！</Text>
 		</Replace>
 		<Replace Tag="LOC_DIPLO_REJECT_DECLARE_FRIEND_FROM_AI_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
 			<Text>我很失望。或许下次？</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_MAKE_ALLIANCE_FROM_AI_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>团结一致，我们将比各自为战更强大。星象与政局皆有利于结盟。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_KUDO_EXIT_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>您的王国显然受到丰收吉兆的庇佑。与您作对是不明智的。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_WARNING_EXIT_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>我的祭司们想知道奥克斯维察为何要认可您的任性妄为。我看不出任何理由。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_WARNING_TOO_MANY_TROOPS_NEAR_ME_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>您的计划既疯狂又透明。您毫无优势。请回吧。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_ACCEPT_MAKE_DEAL_FROM_AI_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>我接受。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_REJECT_MAKE_DEAL_FROM_AI_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>这不合适。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_DENOUNCE_FROM_HUMAN_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>一着坏棋，更是选错了时机。您一无所获。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_DENOUNCE_FROM_AI_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>您是何等无价值与无礼，众人有目共睹。然而，我觉得有必要再向世界宣告一次。（谴责您）</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_DECLARE_WAR_FROM_HUMAN_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>红星不再眷顾您，大星亦不再降下甘霖。这不会持续太久。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_DECLARE_WAR_FROM_AI_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>您是个盲目的统治者。您既看不到星辰，也看不到我的大军，更看不到我正逐步实现的计划。现在，大星在呼唤战争！</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_MAKE_PEACE_AI_ACCEPT_DEAL_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>大星要求鲜血。我不得不要求至少如此。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_MAKE_PEACE_FROM_AI_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>战争时代即将结束。此刻正是缔约良机。</Text>
-		</Replace>
-		<Replace Tag="LOC_DIPLO_DEFEAT_FROM_AI_LEADER_LL_TEKINICH_II_ANY" Language="zh_Hans_CN">
-			<Text>看来我错判了星象，也错判了您。这只是应付的代价罢了。</Text>
 		</Replace>
 
 		<!-- = Teotihuacan Owl missing diplo = -->
