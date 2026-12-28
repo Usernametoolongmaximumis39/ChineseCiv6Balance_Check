@@ -340,7 +340,7 @@ def parse_lang(path: Path, report: Report, base_tags: set[tuple[str, str]] | Non
 
 def detect_game_dir() -> str | None:
     env = os.environ.get("CIV6_GAME_DIR")
-    if env and Path(env).exists():
+    if env:
         return env
     for cand in GAME_DIR_CANDIDATES:
         p = Path(os.path.expanduser(cand))
@@ -357,6 +357,11 @@ def load_base_loc_tags(game_dir: str) -> set[tuple[str, str]]:
                 doc = ET.parse(f)
             except (OSError, ET.ParseError) as exc:
                 raise ValueError(f"Cannot read game text {f}: {exc}") from exc
+            # English views insert into LocalizedText through Firaxis triggers.
+            for view in ("EnglishText", "BaseGameText", "FrontEndText"):
+                for row in doc.findall(f".//{view}/*"):
+                    if row.tag in ("Row", "Replace") and row.get("Tag"):
+                        tags.add((row.get("Tag"), "en_US"))
             for row in doc.findall(".//LocalizedText/*"):
                 if row.tag in ("Row", "Replace") and row.get("Tag") and row.get("Language"):
                     tags.add((row.get("Tag"), row.get("Language")))
@@ -386,7 +391,7 @@ def collect_referenced_loc(listed: list[str]) -> dict[str, set[str]]:
         if rel.endswith(".xml") and rel.startswith("MABC/"):
             continue
         path = ROOT / rel
-        if not path.exists():
+        if not path.is_file():
             continue
         text = read_text(path)
         if rel.endswith(".lua"):
@@ -403,17 +408,17 @@ def collect_referenced_loc(listed: list[str]) -> dict[str, set[str]]:
 
 
 def check_loc_keys(report: Report, refs: dict[str, set[str]], cn: dict[str, str], en: dict[str, str],
-                   base_tags: set[str] | None) -> None:
+                   base_tags: set[tuple[str, str]] | None) -> None:
     if base_tags is None:
         report.notice("CIV6_GAME_DIR not set and game install not found: only keys containing _BBG_ or _CCB_ are checked")
         own = {k: v for k, v in refs.items() if re.search(r"_(BBG|CCB)_", k)}
     else:
-        own = {k: v for k, v in refs.items() if k not in base_tags}
+        own = refs
     for key in sorted(own):
         where = ", ".join(sorted(refs[key])[:2])
         external_only = all(r.startswith(EXTERNAL_DEPENDENT_DIRS) for r in refs[key])
-        missing_cn = key not in cn
-        missing_en = key not in en
+        missing_cn = key not in cn and (base_tags is None or (key, "zh_Hans_CN") not in base_tags)
+        missing_en = key not in en and (base_tags is None or (key, "en_US") not in base_tags)
         if not (missing_cn or missing_en):
             continue
         msg = f"{key} missing in " + ("chinese.xml" if missing_cn else "") + ("/" if missing_cn and missing_en else "") + ("english.xml" if missing_en else "") + f"  <- {where}"
@@ -448,7 +453,7 @@ def check_sql(report: Report, listed: list[str]) -> None:
         if not rel.endswith(".sql"):
             continue
         path = ROOT / rel
-        if not path.exists():
+        if not path.is_file():
             continue
         conn = sqlite3.connect(":memory:")
         try:
@@ -483,7 +488,7 @@ def check_lua(report: Report, listed: list[str]) -> None:
         if not rel.endswith(".lua"):
             continue
         path = ROOT / rel
-        if not path.exists():
+        if not path.is_file():
             continue
         text = strip_lua_comments(read_text(path))
         for lineno, line in enumerate(text.splitlines(), 1):
@@ -541,7 +546,15 @@ def main() -> int:
             report.error(f"{key} missing in MABC {'English' if key in cn else 'Chinese'}")
 
     refs = collect_referenced_loc(listed)
-    check_loc_keys(report, refs, cn, en, {key for key, _ in base_tags} if base_tags else None)
+    check_loc_keys(report, refs, cn, en, base_tags)
+    for lang, rows in (("zh_Hans_CN", cn), ("en_US", en)):
+        for tag, value in rows.items():
+            for nested in re.findall(r"\{(LOC_[A-Za-z0-9_]+)\}", value):
+                if nested == tag:
+                    report.error(f"{lang}: {tag} refers to itself")
+                elif nested not in rows and re.search(r"_(BBG|CCB)_", nested):
+                    if not base_tags or (nested, lang) not in base_tags:
+                        report.error(f"{lang}: {tag} references missing {nested}")
     check_placeholders(report, cn, en)
 
     check_sql(report, listed)
