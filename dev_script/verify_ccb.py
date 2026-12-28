@@ -263,7 +263,7 @@ def check_modinfo(report: Report, root: ET.Element) -> tuple[list[str], set[str]
             if exclusive:
                 report.notice(f"Mutually exclusive {where}: {names}")
             elif same_file:
-                report.warn(f"LoadOrder collision, same file in two blocks (loads twice if both criteria match): {where}: {names}")
+                (report.error if STRICT else report.warn)(f"LoadOrder collision, same file in two blocks (loads twice if both criteria match): {where}: {names}")
             else:
                 msg = f"LoadOrder collision {where}: {names} (engine uses manifest order)"
                 (report.error if STRICT else report.warn)(msg)
@@ -271,6 +271,13 @@ def check_modinfo(report: Report, root: ET.Element) -> tuple[list[str], set[str]
     for path in listed:
         if not (ROOT / path).exists():
             report.error(f"<Files> entry missing on disk: {path}")
+        if path.endswith(".xml") and (ROOT / path).is_file():
+            try:
+                ET.parse(ROOT / path)
+            except ET.ParseError as exc:
+                report.error(f"{path}: {exc}")
+        if path.endswith(".lua") and path[:-4] + ".xml" in referenced:
+            continue  # UI contexts load their matching script implicitly.
         if path not in referenced:
             report.warn(f"<Files> entry is not referenced by any action: {path}")
 
@@ -292,7 +299,7 @@ def parse_lang(path: Path, report: Report, base_tags: set[str] | None) -> dict[s
     if expected is None:
         return {}
 
-    text = path.read_text(encoding="utf-8", errors="replace")
+    text = path.read_bytes().decode("utf-8", errors="replace")
     if "\r\n" in text and text.count("\n") != text.count("\r\n"):
         report.warn(f"{rel}: mixed line endings (CRLF expected)")
     active = strip_xml_comments(text)
@@ -488,6 +495,25 @@ def main() -> int:
         report.notice(f"base-game text scanned from {game_dir}: {len(base_tags)} tags")
     cn = parse_lang(ROOT / "lang" / "chinese.xml", report, base_tags)
     en = parse_lang(ROOT / "lang" / "english.xml", report, base_tags)
+
+    # MABC ships its own LocalizedText files in both FrontEnd and InGame.
+    for rel in sorted(_referenced):
+        if not rel.startswith("MABC/") or not rel.endswith(".xml") or not (ROOT / rel).is_file():
+            continue
+        try:
+            doc = ET.parse(ROOT / rel)
+        except ET.ParseError:
+            continue  # already reported by check_modinfo
+        for row in doc.findall(".//LocalizedText/*"):
+            key = row.get("Tag", "")
+            dest = {"zh_Hans_CN": cn, "en_US": en}.get(row.get("Language"))
+            if key.startswith("LOC_RUIVO_") and dest is not None:
+                if key in dest and row.tag == "Row":
+                    report.error(f"{rel}: duplicate INSERT for {key}")
+                dest[key] = row.findtext("Text") or ""
+    for key in sorted(cn.keys() ^ en.keys()):
+        if key.startswith("LOC_RUIVO_"):
+            report.error(f"{key} missing in MABC {'English' if key in cn else 'Chinese'}")
 
     refs = collect_referenced_loc(listed)
     check_loc_keys(report, refs, cn, en, base_tags)
