@@ -5657,5 +5657,11 @@
 		<Replace Tag="LOC_CITY_NAME_ZINAPECUARO" Language="en_US">
 			<Text>Zinapécuaro</Text>
 		</Replace>
+		<Replace Tag="LOC_VAN_ENCAMPMENT_BISMARK_CH" Language="en_US">
+			<Text>+{1_num} [ICON_CULTURE] Culture from adjacent Commercial Hubs.</Text>
+		</Replace>
+		<Replace Tag="LOC_VAN_ENCAMPMENT_BISMARK_HANSA" Language="en_US">
+			<Text>+{1_num} [ICON_PRODUCTION] Production from adjacent Hansas.</Text>
+		</Replace>
 </LocalizedText>
 </GameData>

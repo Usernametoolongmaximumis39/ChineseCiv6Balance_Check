@@ -9774,6 +9774,11 @@
 		<Replace Tag="LOC_DISTRICT_QUARRY_1_FAITH" Language="zh_Hans_CN">
 			<Text>+{1_num} [ICON_FAITH] 信仰值，来自相邻采石场。</Text>
 		</Replace>
-
+		<Replace Tag="LOC_VAN_ENCAMPMENT_BISMARK_CH" Language="zh_Hans_CN">
+			<Text>相邻商业中心提供+{1_num} [ICON_CULTURE] 文化值。</Text>
+		</Replace>
+		<Replace Tag="LOC_VAN_ENCAMPMENT_BISMARK_HANSA" Language="zh_Hans_CN">
+			<Text>相邻商业同业公会提供+{1_num} [ICON_PRODUCTION] 生产力。</Text>
+		</Replace>
 </LocalizedText>
 </GameData>
