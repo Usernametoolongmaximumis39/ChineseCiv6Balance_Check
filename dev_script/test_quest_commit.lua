@@ -115,8 +115,14 @@ assignmentFails=true
 choose(false)
 assert(favor==69 and active.Type==3 and active.PrimaryParameter==48 and not properties.CQR_CHOOSE_COUNT)
 assignmentFails=false
+-- Simulate a different peer processing player 0's request. The UI bridge must
+-- query the issuer, and ChangeFavor normally succeeds without returning a value.
+Game.GetLocalPlayer=function() return 9 end
+local queried
+ExposedMembers.CCB_CS_ReadFavor=function(id) queried=id return id==0 and favor or 0 end
 choose(true)
-assert(favor==54 and active.Type==2 and active.PrimaryParameter==47 and properties.CQR_CHOOSE_COUNT[2]==1)
+assert(queried==0 and favor==54 and active.Type==2 and active.PrimaryParameter==47 and properties.CQR_CHOOSE_COUNT[2]==1)
+Game.GetLocalPlayer=function() return 0 end
 choose(false)
 assert(favor==54)
 
@@ -124,11 +130,12 @@ assert(favor==54)
 local ui=source("ui/quests/NegotiableCityStateQuests.lua")
 assert(load(ui))
 local part=assert(ui:match("(local pendingAction.-)local function CanSubmit"))
-local send, poll=assert(load(part .. "return SendQuestAction, PollQuestReply"))()
+local send, poll, pending=assert(load(part .. "return SendQuestAction, PollQuestReply, function() return pendingAction end"))()
 local sent, sound, refreshed
 Controls={ConfirmButton={SetDisabled=function() end}}
 ContextPtr={IsHidden=function()return false end}
 PlayerOperations={}
+m_SelectedCityStateID=2
 m_ChooseSession={CityStateID=2,Turn=7,WorldEra=2,ActiveKey="NONE"}
 UI={RequestPlayerOperation=function(_,_,a) sent=a end,PlaySound=function(s) sound=s end}
 function Refresh() refreshed=true end
@@ -146,6 +153,27 @@ send("CCB_CQRReroll",{})
 for frame=1,300 do poll() end
 assert(sound=="Confirm_Error")
 
+-- A city 2 reply cannot overwrite city 3's selection, even on rejection or timeout.
+local unlocked
+function ApplyQuestCardSelection()
+    assert(not pending() and m_ChooseSession.SelectedSlotIndex==4)
+    unlocked=true
+end
+for _,result in ipairs({"success","rejected","timeout"}) do
+    m_SelectedCityStateID=2
+    m_ChooseSession.CityStateID=2
+    send("CCB_CQRReroll",{})
+    m_SelectedCityStateID=3
+    m_ChooseSession.CityStateID=3
+    m_ChooseSession.SelectedSlotIndex=4
+    sound, refreshed, unlocked=nil,false,false
+    if result~="timeout" then
+        ExposedMembers[key]={CityStateID=2,Turn=7,Token=sent.Token,Success=result=="success"}
+    end
+    for frame=1,300 do poll() end
+    assert(not pending() and unlocked and not refreshed and not sound and m_ChooseSession.SelectedSlotIndex==4)
+end
+
 assert(load(assert(ui:match("function RefreshListOnly%(%)%s+.-\nend"))))()
 cityStateListIM={ResetInstances=function() end}
 Controls.CityStateListStack={CalculateSize=function() end}
@@ -159,4 +187,4 @@ assert(not m_SelectedCityStateID)
 m_SelectedCityStateID=3
 RefreshListOnly()
 assert(m_SelectedCityStateID==3)
-print("PASS quest balance, charge, stale boost, refund, restore, duplicate, UI receipts and filters")
+print("PASS quest issuer balance, charge, stale boost, refund, restore, duplicate, cross-city receipts and filters")

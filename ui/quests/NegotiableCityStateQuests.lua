@@ -1200,10 +1200,14 @@ local function PollQuestReply()
 	local samePlayer = pending.playerID == Game.GetLocalPlayer()
 	if not matched and samePlayer and pending.frames < 300 and pending.turn == Game.GetCurrentGameTurn() then return end
 	pendingAction = nil
-	if samePlayer and not ContextPtr:IsHidden() then
-		UI.PlaySound(matched and reply.Success and 'ALERT_POSITIVE' or 'Confirm_Error')
-		Refresh()
+	if not samePlayer or ContextPtr:IsHidden() then return end
+	if m_ChooseSession.CityStateID ~= pending.city or m_SelectedCityStateID ~= pending.city then
+		-- 切换城邦后只解除确认按钮的等待状态，保留新城邦的选牌。
+		if m_ChooseSession.SelectedSlotIndex then ApplyQuestCardSelection() end
+		return
 	end
+	UI.PlaySound(matched and reply.Success and 'ALERT_POSITIVE' or 'Confirm_Error')
+	Refresh()
 end
 
 local function CanSubmit(cost)
