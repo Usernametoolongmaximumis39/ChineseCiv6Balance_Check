@@ -12,3 +12,9 @@ INSERT INTO WonderTerrainFeature_BBG(WonderType, TerrainClassType, FeatureType, 
 	('FEATURE_YOSEMITE', 'TERRAIN_CLASS_MOUNTAIN', NULL, NULL),
 	('FEATURE_TSINGY', NULL, NULL, 'OTHER'),
 	('FEATURE_CLIFFS_DOVER', NULL, NULL, 'COASTAL');
+
+-- Shared plot requirement used by Beliefs.sql (LoadOrder 11611) and later XP2 files.
+INSERT OR IGNORE INTO Requirements(RequirementId, RequirementType) VALUES
+    ('BBG_REQUIRES_PLOT_IS_CITY_CENTER', 'REQUIREMENT_PLOT_DISTRICT_TYPE_MATCHES');
+INSERT OR IGNORE INTO RequirementArguments(RequirementId, Name, Value) VALUES
+    ('BBG_REQUIRES_PLOT_IS_CITY_CENTER', 'DistrictType', 'DISTRICT_CITY_CENTER');
