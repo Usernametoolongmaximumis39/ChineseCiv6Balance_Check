@@ -341,7 +341,7 @@
 			<File>config/config.sql</File>
 		</UpdateDatabase>
 
-		<UpdateColors id="Colors">
+		<UpdateColors id="Colors_FrontEnd">
 		    <Properties>
 		    	<LoadOrder>100000000</LoadOrder>
 		    </Properties>
@@ -596,7 +596,7 @@
 		</UpdateText>
 
 		<!-- colors -->
-		<UpdateColors id="Colors">
+		<UpdateColors id="Colors_InGame">
 		    <Properties>
 		    	<LoadOrder>100000000</LoadOrder>
 		    </Properties>
@@ -636,7 +636,7 @@
 			<Criteria>DLC_Vikings</Criteria>
 			<File>sql/DLC_Vikings/_dlc_vikings_utils.sql</File>
 		</UpdateDatabase>
-		<UpdateDatabase id="BBG_Vikings_Vietnam">
+		<UpdateDatabase id="BBG_Vikings_xp1">
 			<Properties>
 				<LoadOrder>11603</LoadOrder>
 			</Properties>
@@ -644,9 +644,9 @@
 			<Criteria>XP1</Criteria>
 			<File>sql/DLC_Vikings/dlc_vikings_xp1.sql</File>
 		</UpdateDatabase>
-		<UpdateDatabase id="BBG_Vikings_xp1">
+		<UpdateDatabase id="BBG_Vikings_NFP">
 			<Properties>
-				<LoadOrder>11603</LoadOrder>
+				<LoadOrder>11605</LoadOrder>
 			</Properties>
 			<Criteria>DLC_Vikings</Criteria>
 			<Criteria>KublaiKhan_Vietnam</Criteria>
@@ -1077,7 +1077,7 @@
 		</UpdateDatabase>
 		<UpdateDatabase id="BBG_Warlords_Persia">
 			<Properties>
-				<LoadOrder>11655</LoadOrder>
+				<LoadOrder>11665</LoadOrder>
 			</Properties>
 			<Criteria>Warlords</Criteria>
 			<Criteria>DLC_Macedon_Persia</Criteria>
@@ -1233,11 +1233,18 @@
 		<File>sql/BBG_Expanded/Switzerland_UU.sql</File>
 		</UpdateDatabase>
 
-		<UpdateDatabase>
+		<UpdateDatabase id="BBG_Expanded_Excluded_Adjacencies_Release">
 			<Properties>
 				<LoadOrder>100010</LoadOrder>
 			</Properties>
 			<Criteria>BBGExpanded_Release</Criteria>
+			<File>sql/Base/Excluded_Adjacencies.sql</File>
+		</UpdateDatabase>
+		<UpdateDatabase id="BBG_Expanded_Excluded_Adjacencies_WIP">
+			<Properties>
+				<LoadOrder>100011</LoadOrder>
+			</Properties>
+			<Criteria>BBGExpanded_WIP</Criteria>
 			<File>sql/Base/Excluded_Adjacencies.sql</File>
 		</UpdateDatabase>
 
@@ -1303,7 +1310,7 @@
 		     种植后由 scripts/ccb_planted_forest.lua 替换为新特征；视觉走 ArtDefs/ 独立 Clutter 排列 -->
 		<UpdateDatabase id="CCB_PlantedForest">
 			<Properties>
-				<LoadOrder>11615</LoadOrder>
+				<LoadOrder>11671</LoadOrder>
 			</Properties>
 			<File>sql/Base/CCB_PlantedForest.sql</File>
 		</UpdateDatabase>
@@ -1377,21 +1384,21 @@
 		<!--BBCC-->
 		<UpdateDatabase id="bbcc_configvalues_db">
 	      <Properties>
-	          <LoadOrder>11661</LoadOrder>
+	          <LoadOrder>11666</LoadOrder>
 	      </Properties>
 	      <Criteria>core_bbcc</Criteria>
 	      <File>sql/bbcc/bbcc_configvalues.sql</File>
 	    </UpdateDatabase>
 		<UpdateDatabase id="core_bbcc_db">
 	      <Properties>
-	          <LoadOrder>11662</LoadOrder>
+	          <LoadOrder>11667</LoadOrder>
 	      </Properties>
 	      <Criteria>core_bbcc</Criteria>
 	      <File>sql/bbcc/core_bbcc.sql</File>
 	    </UpdateDatabase>	    
 	    <UpdateDatabase id="no_rng_bbcc_db">
 	      <Properties>
-	          <LoadOrder>11663</LoadOrder>
+	          <LoadOrder>11668</LoadOrder>
 	      </Properties>
 	      <Criteria>core_bbcc</Criteria>
 	      <Criteria>no_rng_bbcc</Criteria>
@@ -1399,7 +1406,7 @@
 	    </UpdateDatabase>
 	    <UpdateDatabase id="cap_bbcc_db">
 	      <Properties>
-	          <LoadOrder>11670</LoadOrder>
+	          <LoadOrder>11669</LoadOrder>
 	      </Properties>
 	      <Criteria>core_bbcc</Criteria>
 	      <Criteria>bbcc_cap</Criteria>
@@ -1416,67 +1423,67 @@
 		</UpdateDatabase>
 		<UpdateDatabase id="VictoryCulturalSetting_1">
 			<Properties>
-				<LoadOrder>20000</LoadOrder>
+				<LoadOrder>20003</LoadOrder>
 			</Properties>
 			<Criteria>CVSetting_1</Criteria>
 			<File>sql/victories/new_bbg_cv.sql</File>
 		</UpdateDatabase>
 		<UpdateDatabase id="VictoryScienceSetting_2">
 			<Properties>
-				<LoadOrder>20000</LoadOrder>
+				<LoadOrder>20004</LoadOrder>
 			</Properties>
 			<Criteria>SVSetting_2</Criteria>
-			<Criteria>xp2</Criteria>
+			<Criteria>XP2</Criteria>
 			<File>sql/victories/new_bbg_sv_2.sql</File>
 		</UpdateDatabase>
 		<UpdateDatabase id="VictoryScienceSetting_1">
 			<Properties>
-				<LoadOrder>20000</LoadOrder>
+				<LoadOrder>20005</LoadOrder>
 			</Properties>
 			<Criteria>SVSetting_1</Criteria>
-			<Criteria>xp2</Criteria>
+			<Criteria>XP2</Criteria>
 			<File>sql/victories/new_bbg_sv_1.sql</File>
 		</UpdateDatabase>
 		<UpdateDatabase id="VictoryDiploSetting_2">
 			<Properties>
-				<LoadOrder>20000</LoadOrder>
+				<LoadOrder>20006</LoadOrder>
 			</Properties>
 			<Criteria>DVSetting_2</Criteria>
-			<Criteria>xp2</Criteria>
+			<Criteria>XP2</Criteria>
 			<File>sql/victories/new_bbg_dv_2.sql</File>
 		</UpdateDatabase>
 		<UpdateDatabase id="VictoryDiploSetting_1">
 			<Properties>
-				<LoadOrder>20000</LoadOrder>
+				<LoadOrder>20007</LoadOrder>
 			</Properties>
 			<Criteria>DVSetting_1</Criteria>
-			<Criteria>xp2</Criteria>
+			<Criteria>XP2</Criteria>
 			<File>sql/victories/new_bbg_dv_1.sql</File>
 		</UpdateDatabase>
 		<UpdateDatabase id="VictoryReligiousSetting_2">
 			<Properties>
-				<LoadOrder>20000</LoadOrder>
+				<LoadOrder>20008</LoadOrder>
 			</Properties>
 			<Criteria>RVSetting_2</Criteria>
 			<File>sql/victories/new_bbg_rv_2.sql</File>
 		</UpdateDatabase>
 		<UpdateDatabase id="VictoryReligiousSetting_1">
 			<Properties>
-				<LoadOrder>20000</LoadOrder>
+				<LoadOrder>20009</LoadOrder>
 			</Properties>
 			<Criteria>RVSetting_1</Criteria>
 			<File>sql/victories/new_bbg_rv_1.sql</File>
 		</UpdateDatabase>
 		<UpdateDatabase id="VictoryTerritorialSetting_1">
 			<Properties>
-				<LoadOrder>20000</LoadOrder>
+				<LoadOrder>20010</LoadOrder>
 			</Properties>
 			<Criteria>TerritorialSetting_1</Criteria>
 			<File>sql/victories/new_bbg_new_domination.sql</File>
 		</UpdateDatabase>
 		<UpdateDatabase id="GlobalVictorySetting_1">
 			<Properties>
-				<LoadOrder>20000</LoadOrder>
+				<LoadOrder>20011</LoadOrder>
 			</Properties>
 			<Criteria>GlobalSetting_1</Criteria>
 			<File>sql/victories/new_bbg_rv_1.sql</File>
@@ -1486,7 +1493,7 @@
 		</UpdateDatabase>	
 		<UpdateDatabase id="GlobalVictorySetting_2">
 			<Properties>
-				<LoadOrder>20000</LoadOrder>
+				<LoadOrder>20012</LoadOrder>
 			</Properties>
 			<Criteria>GlobalSetting_2</Criteria>
 			<File>sql/victories/new_bbg_rv_2.sql</File>
@@ -1497,7 +1504,7 @@
 		</UpdateDatabase>	
 		<UpdateDatabase id="GlobalVictorySetting_BBG_Legacy">
 			<Properties>
-				<LoadOrder>20000</LoadOrder>
+				<LoadOrder>20013</LoadOrder>
 			</Properties>
 			<Criteria>GlobalSetting_BBG_Legacy</Criteria>
 			<File>sql/victories/new_bbg_dv_2.sql</File>
@@ -1506,17 +1513,17 @@
 		</UpdateDatabase>
 
 		<!-- Settlers -->
-		<UpdateDatabase id="Settlers">
+		<UpdateDatabase id="Settlers_Sent_Back">
 			<Properties>
-				<LoadOrder>20000</LoadOrder>
+				<LoadOrder>20001</LoadOrder>
 			</Properties>
 			<Criteria>Settlers_Sent_Back</Criteria>
 			<File>sql/Settlers/Settlers.sql</File>
 		</UpdateDatabase>
 	
-		<UpdateDatabase id="Settlers">
+		<UpdateDatabase id="Settlers_Embark_Early">
 			<Properties>
-				<LoadOrder>20000</LoadOrder>
+				<LoadOrder>20002</LoadOrder>
 			</Properties>
 			<Criteria>Settlers_Embark_Early</Criteria>
 			<File>sql/Settlers/EmbarkEarly.sql</File>
@@ -1593,7 +1600,7 @@
 		</ReplaceUIScript>
 		<ReplaceUIScript id="CCB_MapSearchPanel">
 			<Properties>
-				<LoadOrder>19999</LoadOrder>
+				<LoadOrder>19996</LoadOrder>
 				<LuaContext>MapSearchPanel</LuaContext>
 				<LuaReplace>ui/replacements/mapsearchpanel_ccb.lua</LuaReplace>
 			</Properties>
@@ -1605,7 +1612,7 @@
 		       那排按钮后面加一个 X5 按钮（控件 ID CCBQueueX5Button） -->
 		<ReplaceUIScript id="CCB_ProductionPanel">
 			<Properties>
-				<LoadOrder>19999</LoadOrder>
+				<LoadOrder>19995</LoadOrder>
 				<LuaContext>ProductionPanel</LuaContext>
 				<LuaReplace>ui/replacements/productionpanel_ccb.lua</LuaReplace>
 			</Properties>
@@ -1696,7 +1703,7 @@
 		       否则引擎扫不到、本文件静默失效（详见该文件头注释与 docs\Civ6开发排坑实录.md）。 -->
 		<ImportFiles id="CCB_UI_Loaders">
 			<Properties>
-				<LoadOrder>19999</LoadOrder>
+				<LoadOrder>19997</LoadOrder>
 			</Properties>
 			<File>ui/Loaders/TechAndCivicUnlockables_CCB.lua</File>
 		</ImportFiles>
@@ -1754,20 +1761,34 @@
 			<Criteria>NoConflictingUIMod</Criteria>
 		</ReplaceUIScript>
 
-		<AddGameplayScripts id="Lua">
-			<Criteria>BBGExpanded</Criteria>
+		<AddGameplayScripts id="BBG_Expanded_Lua_WIP">
+			<Criteria>BBGExpanded_WIP</Criteria>
 			<Criteria>XP1_AND_XP2</Criteria>
 			<Criteria>DLC_Aztec</Criteria>
 			<Criteria>DLC_Macedon_Persia</Criteria>
 			<Criteria>Byzantium_Gaul</Criteria>
 			<Criteria>GranColombia_Maya</Criteria>
-      		<File>lua/BBG_Expanded/Thule.lua</File>
-      		<File>lua/BBG_Expanded/Te_Kinich.lua</File>
-      		<File>lua/BBG_Expanded/Al_Hasan.lua</File>
-      		<File>lua/BBG_Expanded/Olympia.lua</File>
-      		<File>lua/BBG_Expanded/Finland.lua</File>
-      		<File>lua/BBG_Expanded/Malaysia.lua</File>
-    	</AddGameplayScripts>
+			<File>lua/BBG_Expanded/Thule.lua</File>
+			<File>lua/BBG_Expanded/Te_Kinich.lua</File>
+			<File>lua/BBG_Expanded/Al_Hasan.lua</File>
+			<File>lua/BBG_Expanded/Olympia.lua</File>
+			<File>lua/BBG_Expanded/Finland.lua</File>
+			<File>lua/BBG_Expanded/Malaysia.lua</File>
+		</AddGameplayScripts>
+		<AddGameplayScripts id="BBG_Expanded_Lua_Release">
+			<Criteria>BBGExpanded_Release</Criteria>
+			<Criteria>XP1_AND_XP2</Criteria>
+			<Criteria>DLC_Aztec</Criteria>
+			<Criteria>DLC_Macedon_Persia</Criteria>
+			<Criteria>Byzantium_Gaul</Criteria>
+			<Criteria>GranColombia_Maya</Criteria>
+			<File>lua/BBG_Expanded/Thule.lua</File>
+			<File>lua/BBG_Expanded/Te_Kinich.lua</File>
+			<File>lua/BBG_Expanded/Al_Hasan.lua</File>
+			<File>lua/BBG_Expanded/Olympia.lua</File>
+			<File>lua/BBG_Expanded/Finland.lua</File>
+			<File>lua/BBG_Expanded/Malaysia.lua</File>
+		</AddGameplayScripts>
 
 		<AddGameplayScripts id="GP">
 			<File>MABC/NEW_ADJACENCY_BONUS_BY_RUIVO_GP.lua</File>
