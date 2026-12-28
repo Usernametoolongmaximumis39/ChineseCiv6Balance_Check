@@ -5520,5 +5520,103 @@
 		<Row Tag="LOC_BBG_THEODORA_HIPPODROME_CULTURE" Language="en_US">
 			<Text>+{1_num} [ICON_CULTURE] Culture from an adjacent Hippodrome.</Text>
 		</Row>
+		<!-- CCB audit round 2: keys referenced by SQL/Lua but missing in English -->
+		<Replace Tag="LOC_ABILITY_CCB_KOREAN_HWACHA_RANGE_LATE_NAME" Language="en_US">
+			<Text>+3 [ICON_STRENGTH] Combat Strength after researching Ballistics.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_CCB_KOREAN_HWACHA_RANGE_LATE_DESC" Language="en_US">
+			<Text>{LOC_ABILITY_CCB_KOREAN_HWACHA_RANGE_LATE_NAME}</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_CCB_MACHINE_GUN_RANGE_LATE_DESC" Language="en_US">
+			<Text>+1 [ICON_Range] Range after researching Guidance Systems.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_CCB_MACHINE_GUN_RANGE_LATE_NAME" Language="en_US">
+			<Text>{LOC_ABILITY_CCB_MACHINE_GUN_RANGE_LATE_DESC}</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_MILITARY_GA_BUFF_NAME" Language="en_US">
+			<Text>To Arms! (Golden Age)</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_TRAIT_MAPUCHE_NAME" Language="en_US">
+			<Text>Swift Hawk</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_TRAIT_MAPUCHE_DESCRIPTION" Language="en_US">
+			<Text>+5 [ICON_STRENGTH] Combat Strength when fighting Free Cities or civilizations in a [ICON_GLORY_GOLDEN_AGE] Golden Age.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_WAR_CART_COMBAT_STRENGTH_VS_BARBS_NAME_BBG" Language="en_US">
+			<Text>War Cart vs. Barbarians</Text>
+		</Replace>
+		<Replace Tag="LOC_BUILDING_TRADITIONAL_DOMINATION_VICTORY_FLAG_NAME" Language="en_US">
+			<Text>Traditional Domination (internal marker)</Text>
+		</Replace>
+		<Replace Tag="LOC_BUILDING_TRADITIONAL_DOMINATION_VICTORY_FLAG_DESCRIPTION" Language="en_US">
+			<Text>Internal marker building for the Traditional Domination victory condition. Never buildable.</Text>
+		</Replace>
+		<Replace Tag="LOC_CIVIC_CLASS_STRUGGLE_DESCRIPTION" Language="en_US">
+			<Text>The effects of the Public Works and Skyscrapers policies become permanent (no policy slot required).</Text>
+		</Replace>
+		<Replace Tag="LOC_CIVIC_CORPORATE_LIBERTARIANISM_DESCRIPTION" Language="en_US">
+			<Text>The effect of the Third Alternative policy becomes permanent (no policy slot required).</Text>
+		</Replace>
+		<Replace Tag="LOC_CIVIC_DIGITAL_DEMOCRACY_DESCRIPTION" Language="en_US">
+			<Text>The effect of the New Deal policy becomes permanent (no policy slot required).</Text>
+		</Replace>
+		<Replace Tag="LOC_CIVIC_SUFFRAGE_DESCRIPTION" Language="en_US">
+			<Text>The effect of the Wisselbanken policy becomes permanent (no policy slot required).</Text>
+		</Replace>
+		<Replace Tag="LOC_CIVIC_SYNTHETIC_TECHNOCRACY_DESCRIPTION" Language="en_US">
+			<Text>The effect of the Collectivization policy becomes permanent (no policy slot required).</Text>
+		</Replace>
+		<Replace Tag="LOC_CIVIC_TOTALITARIANISM_DESCRIPTION" Language="en_US">
+			<Text>The effect of the National Identity policy becomes permanent (no policy slot required).</Text>
+		</Replace>
+		<Replace Tag="LOC_DISTRICT_QUARRY_1_GOLD" Language="en_US">
+			<Text>+{1_num} [ICON_GOLD] Gold from an adjacent Quarry.</Text>
+		</Replace>
+		<Replace Tag="LOC_DISTRICT_QUARRY_1_SCIENCE" Language="en_US">
+			<Text>+{1_num} [ICON_SCIENCE] Science from an adjacent Quarry.</Text>
+		</Replace>
+		<Replace Tag="LOC_DISTRICT_QUARRY_1_CULTURE" Language="en_US">
+			<Text>+{1_num} [ICON_CULTURE] Culture from an adjacent Quarry.</Text>
+		</Replace>
+		<Replace Tag="LOC_DISTRICT_QUARRY_1_FAITH" Language="en_US">
+			<Text>+{1_num} [ICON_FAITH] Faith from an adjacent Quarry.</Text>
+		</Replace>
+		<Replace Tag="LOC_GREATWORK_EUCLID_NAME" Language="en_US">
+			<Text>Elements</Text>
+		</Replace>
+		<Replace Tag="LOC_GREATWORK_EUCLID_QUOTE" Language="en_US">
+			<Text>“There is no royal road to geometry.” — Euclid</Text>
+		</Replace>
+		<Replace Tag="LOC_POLICY_ARMS_RACE_T_NAME" Language="en_US">
+			<Text>Arms Race</Text>
+		</Replace>
+		<Replace Tag="LOC_POLICY_ARMS_RACE_T_DESCRIPTION" Language="en_US">
+			<Text>+25% [ICON_PRODUCTION] Production toward Nuclear and Thermonuclear Devices.</Text>
+		</Replace>
+		<Replace Tag="LOC_POLICY_CCB_INFORM_MILITARY_NAME" Language="en_US">
+			<Text>Informatized Military</Text>
+		</Replace>
+		<Replace Tag="LOC_POLICY_CCB_INFORM_MILITARY_DESCRIPTION" Language="en_US">
+			<Text>+30% [ICON_PRODUCTION] Production toward [ICON_DISTRICT_ENCAMPMENT] Encampment, [ICON_DISTRICT_HARBOR] Harbor, [ICON_DISTRICT_AERODROME] Aerodrome and [ICON_DISTRICT_SPACEPORT] Spaceport districts, and buildings for these districts.</Text>
+		</Replace>
+		<Replace Tag="LOC_POLICY_CULTURE_EDUCATION_NAME" Language="en_US">
+			<Text>Cultural Education</Text>
+		</Replace>
+		<Replace Tag="LOC_POLICY_CULTURE_EDUCATION_DESCRIPTION" Language="en_US">
+			<Text>+4 [ICON_GreatWriter] Great Writer, [ICON_GreatArtist] Great Artist and [ICON_GreatMusician] Great Musician points per turn. +4 [ICON_GreatWriter] Great Writer points per turn for each Amphitheater; +2 [ICON_GreatArtist] Great Artist points per turn for each Art Museum; +2 [ICON_GreatMusician] Great Musician points per turn for each Broadcast Center.</Text>
+		</Replace>
+		<Replace Tag="LOC_POLICY_PEACEFUL_EVOLUTION_NAME" Language="en_US">
+			<Text>Iron Curtain</Text>
+		</Replace>
+		<Replace Tag="LOC_POLICY_PEACEFUL_EVOLUTION_DESCRIPTION" Language="en_US">
+			<Text>[ICON_Tourism] Tourism from other players is reduced by 25% versus your civilization.</Text>
+		</Replace>
+		<Replace Tag="LOC_POLICY_WAR_HOSPITAL_NAME" Language="en_US">
+			<Text>Integrated Logistics</Text>
+		</Replace>
+		<Replace Tag="LOC_POLICY_WAR_HOSPITAL_DESCRIPTION" Language="en_US">
+			<Text>All military units gain +20 HP healing per turn.</Text>
+		</Replace>
+
 </LocalizedText>
 </GameData>

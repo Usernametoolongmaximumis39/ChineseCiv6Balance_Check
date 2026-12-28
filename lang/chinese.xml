@@ -446,7 +446,7 @@
 			<Text>建筑建成时，获得等同于建筑花费10%的 [ICON_CULTURE] 文化值（若城市中已拥有奇观则提升至20%）；奇观建成时则获得25%。[NEWLINE][NEWLINE]城市若建立在河流旁，建造圣地和工业区时+15% [ICON_Production] 生产力。圣地和工业区从河流获得 +1 [ICON_PRODUCTION] 生产力相邻加成。</Text>
 		</Replace>
 		<Replace Tag="LOC_CCB_DISTRICT_RIVER_PROD" Language="zh_Hans_CN">
-			<Text> +1 [ICON_PRODUCTION] 生产力，来自相邻河流。</Text>
+			<Text>+{1_num} [ICON_PRODUCTION] 生产力，来自相邻河流。</Text>
 		</Replace>
 		<!-- = leader ability (Egypt, Cleopatra Ptolemaic) = -->
 		<Replace Tag="LOC_TRAIT_LEADER_CLEOPATRA_ALT_DESCRIPTION" Language="zh_Hans_CN">
@@ -1112,10 +1112,10 @@
 			<Text>马里专业化金融贸易区域。替代“商业中心”，造价更低。使用 [ICON_GOLD] 金币和 [ICON_FAITH] 信仰值在此城中购买单位、建筑和区域时，费用减少10%。[NEWLINE][NEWLINE]每个相邻市中心、圣地、河流、绿洲、市政广场获得+1 [ICON_Gold] 金币加成。每两个相邻区域单元格获得+1 [ICON_Gold] 金币加成。</Text>
 		</Replace>
 		<Replace Tag="LOC_SUGUBA_RIVER_GOLD" Language="zh_Hans_CN">
-			<Text>+1 [ICON_GOLD] 金币来自相邻河流。</Text>
+			<Text>+{1_num} [ICON_GOLD] 金币，来自相邻河流。</Text>
 		</Replace>
 		<Replace Tag="LOC_SUGUBA_OASIS_GOLD" Language="zh_Hans_CN">
-			<Text>+1 [ICON_GOLD] 金币来自相邻绿洲。</Text>
+			<Text>+{1_num} [ICON_GOLD] 金币，来自相邻绿洲。</Text>
 		</Replace>
 
 		<!-- == MAORI == -->
@@ -3293,7 +3293,7 @@
 			<Text>铁幕</Text>
 		</Replace>
 		<Replace Tag="LOC_POLICY_PEACEFUL_EVOLUTION_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>其他文明对您的 [ICON_TOURISM] 旅游业绩减少 20%。</Text>
+			<Text>其他文明对您的 [ICON_TOURISM] 旅游业绩减少 25%。</Text>
 		</Replace>
 		<Replace Tag="LOC_POLICY_FUTURE_COUNTER_CULTURE_DESCRIPTION" Language="zh_Hans_CN">
 			<Text>其他文明对您的 [ICON_TOURISM] 旅游业绩减少 33%。</Text>
@@ -3482,7 +3482,7 @@
 			<Text>文艺教育</Text>
 		</Replace>
 		<Replace Tag="LOC_POLICY_CULTURE_EDUCATION_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>每回合的 [ICON_GreatWriter] 大作家、[ICON_GreatArtist] 大艺术家和 [ICON_GreatMusician] 大音乐家点数 +4。每有一个古罗马剧场，每回合的 [ICON_GreatWriter] 大作家点数便 +2；每有一个艺术博物馆，每回合的 [ICON_GreatArtist] 大作家点数便 +2；每有一个广播中心，每回合的 [ICON_GreatMusician] 大音乐家点数便 +4。</Text>
+			<Text>每回合的 [ICON_GreatWriter] 大作家、[ICON_GreatArtist] 大艺术家和 [ICON_GreatMusician] 大音乐家点数 +4。每有一个古罗马剧场，每回合的 [ICON_GreatWriter] 大作家点数便 +4；每有一个艺术博物馆，每回合的 [ICON_GreatArtist] 大艺术家点数便 +2；每有一个广播中心，每回合的 [ICON_GreatMusician] 大音乐家点数便 +2。</Text>
 		</Replace>
 		<Replace Tag="LOC_POLICY_WAR_HOSPITAL_NAME" Language="zh_Hans_CN">
 			<Text>综合后勤保障</Text>
@@ -3548,7 +3548,7 @@
 			<Text>军备竞赛</Text>
 		</Replace>
 		<Replace Tag="LOC_POLICY_ARMS_RACE_T_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>建造核装置时 +25% [ICON_Production] 生产力。维护核装置的 [ICON_Gold] 金币费用 -25%。</Text>
+			<Text>建造核装置与热核装置时 +25% [ICON_Production] 生产力。</Text>
 		</Replace>
 		<Replace Tag="LOC_POLICY_BATTLEFIELD_MEDICINE_NAME" Language="zh_Hans_CN">
 			<Text>战地医疗</Text>
@@ -9830,5 +9830,34 @@
 		<Replace Tag="LOC_CCB_SETTLER_MOVEMENT_ABILITY_DESC" Language="zh_Hans_CN">
 			<Text>开拓者 +1 [ICON_Movement] 移动力。（马格努斯）</Text>
 		</Replace>
+		<!-- CCB audit round 2: keys referenced by SQL/Lua but missing in Chinese -->
+		<Replace Tag="LOC_ABILITY_MILITARY_GA_BUFF_NAME" Language="zh_Hans_CN">
+			<Text>全民皆兵（黄金时代）</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_TRAIT_MAPUCHE_NAME" Language="zh_Hans_CN">
+			<Text>迅捷之鹰</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_WAR_CART_COMBAT_STRENGTH_VS_BARBS_NAME_BBG" Language="zh_Hans_CN">
+			<Text>战车对蛮族</Text>
+		</Replace>
+		<Replace Tag="LOC_BUILDING_TRADITIONAL_DOMINATION_VICTORY_FLAG_NAME" Language="zh_Hans_CN">
+			<Text>传统征服胜利（内部标记）</Text>
+		</Replace>
+		<Replace Tag="LOC_BUILDING_TRADITIONAL_DOMINATION_VICTORY_FLAG_DESCRIPTION" Language="zh_Hans_CN">
+			<Text>传统征服胜利条件的内部标记建筑，不可建造。</Text>
+		</Replace>
+		<Replace Tag="LOC_DISTRICT_QUARRY_1_GOLD" Language="zh_Hans_CN">
+			<Text>+{1_num} [ICON_GOLD] 金币，来自相邻采石场。</Text>
+		</Replace>
+		<Replace Tag="LOC_DISTRICT_QUARRY_1_SCIENCE" Language="zh_Hans_CN">
+			<Text>+{1_num} [ICON_SCIENCE] 科技值，来自相邻采石场。</Text>
+		</Replace>
+		<Replace Tag="LOC_DISTRICT_QUARRY_1_CULTURE" Language="zh_Hans_CN">
+			<Text>+{1_num} [ICON_CULTURE] 文化值，来自相邻采石场。</Text>
+		</Replace>
+		<Replace Tag="LOC_DISTRICT_QUARRY_1_FAITH" Language="zh_Hans_CN">
+			<Text>+{1_num} [ICON_FAITH] 信仰值，来自相邻采石场。</Text>
+		</Replace>
+
 </LocalizedText>
 </GameData>
