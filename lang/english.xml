@@ -2747,13 +2747,13 @@
 		<!-- == RELIGIOUS == -->
 		<!-- = Armagh = -->
 		<Replace Tag="LOC_CIVILIZATION_ARMAGH_BONUS" Language="en_US">
-			<Text>Your Builders can now make Monastery improvements.[NEWLINE][NEWLINE]+2 [ICON_FAITH] Faith and +1 [ICON_FOOD] Food. +1 [ICON_FAITH] Faith for every 2 adjacent districts. +15 HP healing for friendly religious unit on this tile that has not attacked this turn.[NEWLINE][NEWLINE]Cannot be built next to another Monastery.</Text>
+			<Text>Your Builders can now make Monastery improvements.[NEWLINE][NEWLINE]+2 [ICON_FAITH] Faith and +1 [ICON_FOOD] Food. After unlocking Reformed Church, +1 [ICON_FAITH] Faith for each adjacent district. +15 HP healing for friendly religious unit on this tile that has not attacked this turn.[NEWLINE][NEWLINE]Cannot be built next to another Monastery.</Text>
 		</Replace>
 		<Replace Tag="LOC_LEADER_TRAIT_ARMAGH_DESCRIPTION" Language="en_US">
-			<Text>Your Builders can now make Monastery improvements.[NEWLINE][NEWLINE]+2 [ICON_FAITH] Faith and +1 [ICON_FOOD] Food. +1 [ICON_FAITH] Faith for every 2 adjacent districts. +15 HP healing for friendly religious unit on this tile that has not attacked this turn.[NEWLINE][NEWLINE]Cannot be built next to another Monastery.</Text>
+			<Text>Your Builders can now make Monastery improvements.[NEWLINE][NEWLINE]+2 [ICON_FAITH] Faith and +1 [ICON_FOOD] Food. After unlocking Reformed Church, +1 [ICON_FAITH] Faith for each adjacent district. +15 HP healing for friendly religious unit on this tile that has not attacked this turn.[NEWLINE][NEWLINE]Cannot be built next to another Monastery.</Text>
 		</Replace>
 		<Replace Tag="LOC_IMPROVEMENT_MONASTERY_DESCRIPTION" Language="en_US">
-			<Text>Unlocks the Builder ability to construct a Monastery.[NEWLINE][NEWLINE]+2 [ICON_FAITH] Faith and +1 [ICON_FOOD] Food. +1 [ICON_FAITH] Faith for every 2 adjacent districts. +15 HP healing for friendly religious unit on this tile that has not attacked this turn. Provides [ICON_TOURISM] Tourism equal to [ICON_FAITH] Faith after researching Flight.[NEWLINE][NEWLINE]Cannot be built next to another Monastery.</Text>
+			<Text>Unlocks the Builder ability to construct a Monastery.[NEWLINE][NEWLINE]+2 [ICON_FAITH] Faith and +1 [ICON_FOOD] Food. After unlocking Reformed Church, +1 [ICON_FAITH] Faith for each adjacent district. +15 HP healing for friendly religious unit on this tile that has not attacked this turn. Provides [ICON_TOURISM] Tourism equal to [ICON_FAITH] Faith after researching Flight.[NEWLINE][NEWLINE]Cannot be built next to another Monastery.</Text>
 		</Replace>		
 		<Replace Tag="LOC_CIVILIZATION_ARMAGH_BONUS_XP2" Language="en_US">
 			<Text>Your Builders can now make Monastery improvements.[NEWLINE][NEWLINE]+2 [ICON_FAITH] Faith, +1 [ICON_FOOD] Food and +1 [ICON_HOUSING] Housing. +15 HP healing for friendly religious unit on this tile that has not attacked this turn.[NEWLINE][NEWLINE]+1 [ICON_FAITH] Faith for every 2 adjacent districts, increasing to +1 [ICON_FAITH] Faith for each adjacent district at Reformed Church. Additional +1 [ICON_HOUSING] Housing with the Colonialism civic. Provides [ICON_TOURISM] Tourism equal to [ICON_FAITH] Faith after researching Flight.[NEWLINE][NEWLINE]Cannot be built next to another Monastery.</Text>
