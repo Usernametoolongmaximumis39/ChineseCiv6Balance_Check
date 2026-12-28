@@ -191,41 +191,32 @@ end
 --	Function
 -- ===========================================================================
 function NoMoreStack()
-	print("No more stack check turn", Game.GetCurrentGameTurn())
-	if ( Game.GetCurrentGameTurn() ~= GameConfiguration.GetStartTurn()) then
+	if Game.GetCurrentGameTurn() == GameConfiguration.GetStartTurn() then return end
 	for _, i in ipairs(PlayerManager.GetAliveMajorIDs()) do
-		if (PlayerConfigurations[i]:GetLeaderTypeName() ~= "LEADER_SPECTATOR" and PlayerConfigurations[i]:GetHandicapTypeID() ~= 2021024770) then
-			local pPlayerCulture:table = Players[i]:GetCulture();
-			if pPlayerCulture == nil then
-				print(" forgot to pick a civic")
-			else
-				if pPlayerCulture:GetProgressingCivic() == -1 and pPlayerCulture:GetCultureYield()>0 then
-					print("Player",PlayerConfigurations[i]:GetLeaderTypeName()," forgot to pick a civic")
-					for k = 0, 58 do
-						if (pPlayerCulture:HasCivic(k) == false) then
-							pPlayerCulture:SetProgressingCivic(k)
-							break
-						end	
+		local config = PlayerConfigurations[i]
+		if config:GetLeaderTypeName() ~= "LEADER_SPECTATOR" and config:GetHandicapTypeID() ~= 2021024770 then
+			local culture = Players[i]:GetCulture()
+			if culture and culture:GetProgressingCivic() == -1 and culture:GetCultureYield() > 0 then
+				for civic in GameInfo.Civics() do
+					local k = civic.Index
+					if not culture:HasCivic(k) and (not culture.CanProgress or culture:CanProgress(k)) then
+						culture:SetProgressingCivic(k)
+						break
 					end
 				end
 			end
-			local pPlayerTechs:table = Players[i]:GetTechs();
-			if pPlayerTechs == nil then
-				print(" forgot to pick a tech")
-			else
-				if pPlayerTechs:GetResearchingTech() == -1 and pPlayerTechs:GetScienceYield()>0 then
-					print("Player",PlayerConfigurations[i]:GetLeaderTypeName()," forgot to pick a tech")
-					for k = 0, 73 do
-						if (pPlayerTechs:HasTech(k) == false) then
-							pPlayerTechs:SetResearchingTech(k)
-							break
-						end	
+			local techs = Players[i]:GetTechs()
+			if techs and techs:GetResearchingTech() == -1 and techs:GetScienceYield() > 0 then
+				for tech in GameInfo.Technologies() do
+					local k = tech.Index
+					if not techs:HasTech(k) and (not techs.CanResearch or techs:CanResearch(k)) then
+						techs:SetResearchingTech(k)
+						break
 					end
 				end
 			end
-		end		
+		end
 	end
-	end	
 end
 
 -- function Initialize()

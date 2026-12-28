@@ -113,6 +113,10 @@ class BBGCallbacks(unittest.TestCase):
         GameConfiguration={GetStartTurn=function() return 0 end}
         PlayerManager={GetAliveMajorIDs=function() return {0,2} end}
         Players={} PlayerConfigurations={}
+        GameInfo={Technologies=function()
+            local row={Index=0}
+            return function() local r=row row=nil return r end
+        end}
         local chosen={}
         for _,id in ipairs({0,2}) do
             PlayerConfigurations[id]={GetLeaderTypeName=function() return 'L' end,
@@ -128,6 +132,47 @@ class BBGCallbacks(unittest.TestCase):
         """ + function(GAME, "NoMoreStack") + """
         NoMoreStack()
         assert(chosen[0]==0 and chosen[2]==0 and chosen[1]==nil)
+        """)
+
+    def test_research_expanded_tree_and_prerequisites(self):
+        lua = LuaRuntime()
+        lua.execute("""
+        Game={GetCurrentGameTurn=function() return 8 end}
+        GameConfiguration={GetStartTurn=function() return 0 end}
+        PlayerManager={GetAliveMajorIDs=function() return {2} end}
+        PlayerConfigurations={[2]={GetLeaderTypeName=function() return 'L' end,
+            GetHandicapTypeID=function() return 1 end}}
+        local function rows()
+            local i=0
+            local ids={0,1,79}
+            return function()
+                i=i+1
+                if ids[i] then return {Index=ids[i]} end
+            end
+        end
+        GameInfo={Technologies=rows,Civics=rows}
+        local done={[1]=true}
+        local function has(_,k) return done[k] end
+        local function can(_,k) return k~=0 end
+        local function idle() return -1 end
+        local function yield() return 1 end
+        local picks={}
+        local function pick(_,k) table.insert(picks,k) end
+        Players={[2]={
+            GetCulture=function() return {GetProgressingCivic=idle,GetCultureYield=yield,
+                HasCivic=has,CanProgress=can,SetProgressingCivic=pick} end,
+            GetTechs=function() return {GetResearchingTech=idle,GetScienceYield=yield,
+                HasTech=has,CanResearch=can,SetResearchingTech=pick} end
+        }}
+        """ + function(GAME, "NoMoreStack") + """
+        NoMoreStack()
+        assert(table.concat(picks,",")=="79,79")
+        done[79]=true
+        NoMoreStack()
+        assert(#picks==2)
+        done[0]=true
+        NoMoreStack()
+        assert(#picks==2)
         """)
 
     def test_gilgamesh_player_id_can_match_attacking_unit_id(self):
