@@ -18,7 +18,7 @@ function OnCityConquered(newPlayerID, oldPlayerID, newCityID, cityX, cityY)
     local pOldOwner = Players[oldPlayerID];
 
     if pOldOwner:IsMajor() ~= true then return end
-    if PlayerConfigurations[oldPlayerID]:GetLeaderName() ~= "LEADER_MER_MANNERHEIM" then return end
+    if PlayerConfigurations[oldPlayerID]:GetLeaderTypeName() ~= "LEADER_MER_MANNERHEIM" then return end
     local pCaptainCity = Players[oldPlayerID]:GetCities():GetCapitalCity();
     local pPlot = pCaptainCity:GetPlot();
     local iCount = pPlot:GetProperty(sLostCityCountKey) or 0;
