@@ -79,6 +79,73 @@ def check_routes():
     """)
 
 
+def check_rankings():
+    lua = LuaRuntime()
+    lua.execute("""
+        Modding={IsModActive=function() return false end}
+        include=function() end
+        Locale={Lookup=function(key) return key end}
+        g_victoryData={}
+        local function player(id,team)
+            return {GetID=function() return id end, GetTeam=function() return team end,
+                    IsAlive=function() return true end}
+        end
+        Players={[0]=player(0,4), [1]=player(1,4), [2]=player(2,8)}
+        PlayerManager={GetAliveMajorIDs=function() return {0,1,2} end}
+        owners={0,1,2,-1,-1,-1,2}
+        reads=0
+        Map={GetPlotCount=function() return #owners end,GetPlotByIndex=function(i)
+            reads=reads+1
+            return {IsWater=function() return i==6 end,GetOwner=function() return owners[i+1] end}
+        end}
+        function PopulateOverallInstance(instance, victory, color)
+            instance.color=color
+            local data=g_victoryData[victory]
+            if data then
+                instance.score=(data.GetScore(Players[0])+data.GetScore(Players[1]))/2
+                instance.text=data.GetText(Players[0])
+            end
+        end
+    """)
+    lua.execute(source("worldrankings_bbg.lua"))
+    lua.execute("""
+        local view={}
+        PopulateOverallInstance(view,"VICTORY_TRADITIONAL_DOMINATION")
+        assert(view.color=="DOMINATION" and view.score==2)
+        assert(view.text:find("1 / 6") and reads==#owners)
+        assert(Check_Progress_DominationVictory(4)==33.3)
+        assert(Check_Progress_DominationVictory(4,0)==16.6)
+        assert(Check_Progress_DominationVictory(4,2)==0)
+        owners[4]=0
+        PopulateOverallInstance(view,"VICTORY_TRADITIONAL_DOMINATION")
+        assert(view.score==3 and view.text:find("2 / 6"))
+        PopulateOverallInstance(view,"VICTORY_CULTURE","CULTURE")
+        assert(view.color=="CULTURE")
+        owners={} assert(Check_Progress_DominationVictory(4)==0)
+
+        local noop=function() end
+        local hidden, width
+        local function button(n)
+            return {GetSizeX=function() return n end, SetSizeX=function(_,v) n=v end}
+        end
+        g_ExtraTabsIM={ResetInstances=noop}
+        g_TabSupportIM={ResetInstances=noop}
+        UI={GetColorValueFromHexLiteral=noop}
+        Controls={ExpandExtraTabs={SetHide=function(_,x) hidden=x end}}
+        CreateTabs=function() return {SelectTab=noop,CenterAlignTabs=noop} end
+        GameConfiguration={IsAnyMultiplayer=noop}
+        Game={IsVictoryEnabled=noop}
+        GameInfo={Victories=function() return ipairs({}) end}
+        AddTab=function()
+            if width then m_ExtraTabs={{Button=button(width)},{Button=button(15)}} end
+        end
+        PopulateTabs() assert(hidden)
+        g_TabSupport=nil width=35
+        PopulateTabs() assert(not hidden and m_ExtraTabs[2].Button:GetSizeX()==35)
+    """)
+
+
 if __name__ == "__main__":
     check_routes()
+    check_rankings()
     print("BBG UI checks passed")
