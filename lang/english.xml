@@ -5589,7 +5589,7 @@
 			<Text>Sissi</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_MER_SISSI_DESCRIPTION" Language="en_US">
-			<Text>Finnish unique Modern Era melee unit that replaces Infantry. Double flanking bonuses. Can attack at 1 [ICON_Range] Range with 75 [ICON_Ranged] Ranged Strength. Requires no resources for maintenance.</Text>
+			<Text>Finnish unique Modern Era melee unit that replaces Infantry. Double flanking bonuses. Can attack at 1 [ICON_Range] Range with 78 [ICON_Ranged] Ranged Strength. Requires no resources for maintenance.</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_LEU_GAUCHO_NAME" Language="en_US">
 			<Text>Gaucho</Text>

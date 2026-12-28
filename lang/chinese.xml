@@ -6405,7 +6405,7 @@
 			<Text>雪地猎兵</Text>
 		</Replace>
 		<Replace Tag="LOC_UNIT_MER_SISSI_DESCRIPTION" Language="zh_Hans_CN">
-			<Text>芬兰现代特色近战单位，替代步兵。夹击战斗力加成 +100%。允许进行 [ICON_Range] 范围为 1，[ICON_Ranged] 远程攻击力为 75 的远程攻击。无需维护资源。</Text>
+			<Text>芬兰现代特色近战单位，替代步兵。夹击战斗力加成 +100%。允许进行 [ICON_Range] 范围为 1，[ICON_Ranged] 远程攻击力为 78 的远程攻击。无需维护资源。</Text>
 		</Replace>
 		<Replace Tag="LOC_ABILITY_MER_SISSI_NAME" Language="zh_Hans_CN">
 			<Text>莫蒂战术</Text>
