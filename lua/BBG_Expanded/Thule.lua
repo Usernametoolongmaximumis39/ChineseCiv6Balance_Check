@@ -23,11 +23,6 @@ function HasCivilizationTrait(civilizationType, traitType)
 	return false
 end
 
-function getCityPopulation(PlotX, PlotY)
-	local cityOfInterest = Map.GetCityPlot.GetWorkingCity(PlotX, PlotY)
-	return cityOfInterest.GetCitizens()
-end
-
 -------------------------------------------------------------------------
 -- Whale-Spawning
 ----------------------------------------------------------------------------------------------------------------------------
@@ -41,8 +36,9 @@ function LimeThule_SpawnWhale(PlotX, PlotY, ImprovementID, PlayerID, ResourceID,
 	if (ImprovementID == whaleSperm) then									-- not restricted to player, just needs to be able to make the dummy improvement
 		local whaleplot = Map.GetPlot(PlotX, PlotY)
 		--print("The Whalesperm improvement has been made! It is at grid X" .. PlotX .. ",Y" .. PlotY)
-		if (Cities.GetPlotPurchaseCity(whaleplot:GetIndex()):GetPopulation() >= 2) then
-			Cities.GetPlotPurchaseCity(whaleplot:GetIndex()):ChangePopulation(-1)
+		local pCity = Cities.GetPlotPurchaseCity(whaleplot:GetIndex())
+		if (pCity ~= nil and pCity:GetPopulation() >= 2) then
+			pCity:ChangePopulation(-1)
 			--print("The necessary population has been sacrificed")
 			ImprovementBuilder.SetImprovementType(whaleplot, -1, 0)
 			--print("Whalesperm has been removed to make way for whales...")

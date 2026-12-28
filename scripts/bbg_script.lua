@@ -3117,7 +3117,7 @@ function BCY_RecalculateMapYield(iX, iY)
 		if nYieldDiff > 0 then
 			pPlot:SetProperty(ExtraYieldPropertyDictionary(i), nYieldDiff + nExtraYield)
 			--print("BCY no RNG: Plot with iX,iY: "..tostring(iX)..","..tostring(iY).." Property set: "..tostring(ExtraYieldPropertyDictionary(i)).." amount: "..tostring(nYieldDiff+nExtraYield))
-			if GameEvents.GameplayFixIncaBug.Count()==0 or PlayerConfiguration[pCity:GetOwner()]:GetCivilizationTypeName()~="CIVILIZATION_INCA" then
+			if GameEvents.GameplayFixIncaBug.Count()==0 or PlayerConfigurations[pCity:GetOwner()]:GetCivilizationTypeName()~="CIVILIZATION_INCA" then
 				--print("Not Inca City or No Inca Special Treatement")
 				for j=1, nYieldDiff do
 					local sModifierStringID = "MODIFIER_CITY_REMOVE_"..tostring(nExtraYield+j).."_"..ExtraYieldPropertyDictionary(i).."_BBG"
@@ -4259,7 +4259,7 @@ function CleanSwedenUiInCityState(PlotX, PlotY, ImprovementID)
 		if pOnwer == nil then
 			return
 		end
-		if Players[pOnwer]:IsHuman() == false then
+		if Players[pOnwer]:IsMinor() then
 			ImprovementBuilder.SetImprovementType(pPlot, -1, 0)
 		end
 	end
