@@ -52,7 +52,7 @@ class BBGCallbacks(unittest.TestCase):
         local active=false
         local routes, sent, traders = {}, {}, {27,27}
         local function minor() return false end
-        Players={[0]={CanUnreadyTurn=function() return active end}}
+        Players={[0]={IsTurnActive=function() return active end,CanUnreadyTurn=function() return not active end}}
         for id=21,27 do Players[id]={IsMajor=minor} end
         local city={
             GetProperty=function() return traders end,
@@ -67,11 +67,14 @@ class BBGCallbacks(unittest.TestCase):
             OnGameplaySetCSTrader(pid,arg)
         end}
         """ + function(GAME, "OnGameplaySetCSTrader")
+            + "local " + function(UI, "HasRouteToCityState")
             + function(UI, "OnTradeRouteActivityChanged")
             + function(UI, "OnLocalPlayerTurnBegin") + """
         local function update(id) OnTradeRouteActivityChanged(0,0,3,id,7) end
         for id=21,24 do update(id) end
         update(21)
+        OnLocalPlayerTurnBegin()
+        assert(#sent==0)
         active=true
         update(27)
         assert(#traders==0)
@@ -86,6 +89,20 @@ class BBGCallbacks(unittest.TestCase):
         routes={}
         update(22)
         assert(#traders==0)
+        -- Restore route 25 without a second activity event before the queue drains.
+        active=false
+        update(25)
+        routes={{DestinationCityPlayer=25}}
+        active=true
+        OnLocalPlayerTurnBegin()
+        assert(#sent==7)
+        -- A lost origin city invalidates queued removals too.
+        active=false
+        update(26)
+        CityManager.GetCity=function() return nil end
+        active=true
+        OnLocalPlayerTurnBegin()
+        assert(#sent==7)
         """)
 
     def test_research_after_elimination(self):

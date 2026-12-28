@@ -204,30 +204,21 @@ function OnGovernorAssigned(iCityOwnerID, iCityID, iGovernorOwnerID, iGovernorTy
 	--UIEvents.UISetAmaniProperty(iGovernorOwnerID, tAmani)
 end
 
+local function HasRouteToCityState(city, target)
+	for _, route in ipairs(city:GetTrade():GetOutgoingRoutes() or {}) do
+		if route.DestinationCityPlayer == target then return true end
+	end
+	return false
+end
+
 function OnTradeRouteActivityChanged(iPlayerID, iOriginPlayerID, iOriginCityID, iTargetPlayerID, iTargetCityID)
-	print("OnTradeRouteActivityChanged", iPlayerID, iOriginPlayerID, iOriginCityID, iTargetPlayerID, iTargetCityID)
-	print(iPlayerID, iOriginPlayerID, iOriginCityID, iTargetPlayerID, iTargetCityID)
 	local pOriginPlayer = Players[iOriginPlayerID]
-	if pOriginPlayer == nil then
-		return
-	end
 	local pTargetPlayer = Players[iTargetPlayerID]
-	if pTargetPlayer == nil then
-		return
-	end
-	local pOriginCity = CityManager.GetCity(iOriginPlayerID, iOriginCityID)
-	if pOriginCity == nil then
-		return
-	end
 	-- A terminated route may already have lost its destination city.
-	if pTargetPlayer:IsMajor() then return end
-	local active = false
-	for _, route in ipairs(pOriginCity:GetTrade():GetOutgoingRoutes() or {}) do
-		if route.DestinationCityPlayer == iTargetPlayerID then
-			active = true
-			break
-		end
-	end
+	if not pOriginPlayer or not pTargetPlayer or pTargetPlayer:IsMajor() then return end
+	local pOriginCity = CityManager.GetCity(iOriginPlayerID, iOriginCityID)
+	if not pOriginCity then return end
+	local active = HasRouteToCityState(pOriginCity, iTargetPlayerID)
 
 	-- New state supersedes only a pending removal for this exact route pair.
 	local pending = tBufferedParams.CSBufferedParams
@@ -244,7 +235,7 @@ function OnTradeRouteActivityChanged(iPlayerID, iOriginPlayerID, iOriginCityID, 
 		iOriginCityID = iOriginCityID,
 		iTargetPlayerID = active and iTargetPlayerID or -iTargetPlayerID
 	}
-	if not active and not pOriginPlayer:CanUnreadyTurn() then
+	if not active and not pOriginPlayer:IsTurnActive() then
 		table.insert(pending, params)
 	else
 		UI.RequestPlayerOperation(iOriginPlayerID, PlayerOperations.EXECUTE_SCRIPT, params)
@@ -255,7 +246,17 @@ function OnLocalPlayerTurnBegin()
 	local pending = tBufferedParams.CSBufferedParams
 	tBufferedParams.CSBufferedParams = {}
 	for _, params in ipairs(pending) do
-		UI.RequestPlayerOperation(params.iOriginPlayerID, PlayerOperations.EXECUTE_SCRIPT, params)
+		local owner, target = params.iOriginPlayerID, -params.iTargetPlayerID
+		local player, minor = Players[owner], Players[target]
+		local city = player and CityManager.GetCity(owner, params.iOriginCityID)
+		if city and minor and not minor:IsMajor() and not HasRouteToCityState(city, target) then
+			if player:IsTurnActive() then
+				UI.RequestPlayerOperation(owner, PlayerOperations.EXECUTE_SCRIPT, params)
+			else
+				-- In hotseat another player's turn can start first.
+				table.insert(tBufferedParams.CSBufferedParams, params)
+			end
+		end
 	end
 end
 
