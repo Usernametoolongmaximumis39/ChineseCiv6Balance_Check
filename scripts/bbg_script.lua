@@ -2173,37 +2173,21 @@ function OnGameplaySetCSTrader(iOriginPlayerID, kParameters)
 	if pCity == nil then
 		return
 	end
-	local tCsTraders = pCity:GetProperty("CS_TRADERS")
-	if tCsTraders == nil then
-		tCsTraders = {}
-	end
-	--debug control
-	if tCsTraders~= nil or tCsTraders~={} then
-		for i, iMinorIDs in ipairs(tCsTraders) do
-			print(pCity, "trader to", iMinorIDs)
-		end
-	end
-	if iTargetPlayerID > 0 then
-		print("Adding CS ID to trader list")
-		table.insert(tCsTraders, iTargetPlayerID)
-		--debug lines
-		if tCsTraders~= nil or tCsTraders~={} then
-			for i, iMinorIDs in ipairs(tCsTraders) do
-				print(pCity, "trader to", iMinorIDs)
+	-- The UI reports whether ANY outgoing route to the city-state remains.
+	-- Normalize duplicated destinations from old saves and repeated callbacks.
+	local tCsTraders = pCity:GetProperty("CS_TRADERS") or {}
+	local target = math.abs(iTargetPlayerID)
+	local present = false
+	for i = #tCsTraders, 1, -1 do
+		if tCsTraders[i] == target then
+			if iTargetPlayerID < 0 or present then
+				table.remove(tCsTraders, i)
 			end
+			present = true
 		end
-	elseif iTargetPlayerID<0 then
-		print("Removing CS ID from trader list", 0-iTargetPlayerID)
-		local iRemovePos = IDToPos(tCsTraders, 0-iTargetPlayerID)
-		if iRemovePos~=false then
-			table.remove(tCsTraders, iRemovePos)
-		end
-		--debug lines
-		if tCsTraders~= nil or tCsTraders~={} then
-			for i, iMinorIDs in ipairs(tCsTraders) do
-				print(pCity, "trader to", iMinorIDs)
-			end
-		end
+	end
+	if iTargetPlayerID > 0 and not present then
+		table.insert(tCsTraders, target)
 	end
 	pCity:SetProperty("CS_TRADERS", tCsTraders)
 	Amani_RecalculateCity(pPlayer, pCity)

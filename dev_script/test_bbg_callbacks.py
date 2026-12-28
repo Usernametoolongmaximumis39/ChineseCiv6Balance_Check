@@ -44,6 +44,50 @@ class BBGCallbacks(unittest.TestCase):
         assert(#removed==1 and removed[1]==3)
         """)
 
+    def test_amani_buffer_and_destination_membership(self):
+        lua = LuaRuntime()
+        lua.execute("""
+        print=function() end
+        local tBufferedParams={CSBufferedParams={}}
+        local active=false
+        local routes, sent, traders = {}, {}, {27,27}
+        local function minor() return false end
+        Players={[0]={CanUnreadyTurn=function() return active end}}
+        for id=21,27 do Players[id]={IsMajor=minor} end
+        local city={
+            GetProperty=function() return traders end,
+            SetProperty=function(_,k,v) assert(k=="CS_TRADERS") traders=v end,
+            GetTrade=function() return {GetOutgoingRoutes=function() return routes end} end
+        }
+        CityManager={GetCity=function(owner,id) if owner==0 and id==3 then return city end end}
+        Amani_RecalculateCity=function() end
+        PlayerOperations={}
+        UI={RequestPlayerOperation=function(pid,op,arg)
+            table.insert(sent,arg.iTargetPlayerID)
+            OnGameplaySetCSTrader(pid,arg)
+        end}
+        """ + function(GAME, "OnGameplaySetCSTrader")
+            + function(UI, "OnTradeRouteActivityChanged")
+            + function(UI, "OnLocalPlayerTurnBegin") + """
+        local function update(id) OnTradeRouteActivityChanged(0,0,3,id,7) end
+        for id=21,24 do update(id) end
+        update(21)
+        active=true
+        update(27)
+        assert(#traders==0)
+        routes={{DestinationCityPlayer=22},{DestinationCityPlayer=22}}
+        update(22)
+        table.remove(routes)
+        update(22)
+        OnLocalPlayerTurnBegin()
+        OnLocalPlayerTurnBegin()
+        assert(table.concat(sent,",")=="-27,22,22,-23,-24,-21")
+        assert(#traders==1 and traders[1]==22)
+        routes={}
+        update(22)
+        assert(#traders==0)
+        """)
+
 
 if __name__ == "__main__":
     unittest.main()
